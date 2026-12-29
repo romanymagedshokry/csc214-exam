@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Networks — Interactive Exam (132 Questions)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #162c49;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --bad-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      background: #eef2f7;
+      color: var(--primary);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--primary);
+      border: 1px solid var(--border-soft);
+    }
+    .progress-wrap {
+      max-width: 960px;
+      margin: 8px auto 0;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 620px;
+      margin: 0 auto 20px;
+    }
+    @media (max-width: 520px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+    .mode-card {
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .mode-card:hover { border-color: var(--primary); background: #ffffff; }
+    .mode-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .mode-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .mode-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .start-options {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .toggle-label input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { filter: brightness(0.92); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-lg { padding: 13px 30px; font-size: 1rem; }
+
+    .nav-panel {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 5px;
+    }
+    .q-dot {
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .q-dot:hover { border-color: var(--primary); color: var(--primary); }
+    .q-dot.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .q-dot.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .q-dot.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    .section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin: 22px 0 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .section-banner span.sub {
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.88;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      scroll-margin-top: 96px;
+      transition: border-color 0.15s ease;
+    }
+    .q-card.is-correct { border-color: var(--ok-border); background: #fcfffd; }
+    .q-card.is-wrong { border-color: var(--bad-border); background: #fffcfc; }
+    .q-card.is-unanswered { border-color: #fde68a; background: #fffef7; }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .q-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .q-status.ok { background: var(--ok-bg); color: var(--ok); }
+    .q-status.bad { background: var(--bad-bg); color: var(--bad); }
+    .q-status.skip { background: var(--warn-bg); color: var(--warn); }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.91rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f5fa;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #e8f0fa;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .opt-btn.correct-choice {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .opt-btn.wrong-choice {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: var(--bad);
+      font-weight: 700;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-btn.correct-choice .opt-key { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt-btn.wrong-choice .opt-key { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f4f7fb;
+      border-right: 4px solid var(--accent);
+      direction: rtl;
+      text-align: right;
+      font-size: 0.9rem;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .explain-box strong { color: var(--accent); }
+    .ltr-inline { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    .submit-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 30;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .score-ring {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .score-grade {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .grade-pass { background: var(--ok-bg); color: var(--ok); }
+    .grade-warn { background: var(--warn-bg); color: var(--warn); }
+    .grade-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.bad { color: var(--bad); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.15rem; }
+    .modal p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .fib-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .fib-input, .fib-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .fib-input:focus, .fib-textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+    .fib-input:disabled, .fib-textarea:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+    .fib-textarea { min-height: 68px; resize: vertical; line-height: 1.5; }
+    .fib-user-ans {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .fib-hint {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .builder-box {
+      max-width: 680px;
+      margin: 0 auto 22px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .builder-section { margin-bottom: 16px; }
+    .builder-section:last-child { margin-bottom: 0; }
+    .builder-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .builder-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .builder-actions { display: flex; gap: 6px; }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ch-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .ch-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .ch-chip .chip-count {
+      font-size: 0.75rem;
+      opacity: 0.82;
+      font-weight: 600;
+    }
+
+    .type-rows { display: flex; flex-direction: column; gap: 8px; }
+    .type-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      transition: border-color 0.14s ease;
+    }
+    .type-row.enabled { border-color: var(--accent); background: #f8fffe; }
+    .type-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .type-row-left input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+    .type-avail { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .step-btn:hover:not(:disabled) { border-color: var(--primary); background: #e8f0fa; }
+    .step-btn:disabled { opacity: 0.4; cursor: default; }
+    .count-input {
+      width: 56px;
+      height: 30px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      color: var(--primary);
+      background: #ffffff;
+    }
+    .count-input:disabled { background: #f1f5f9; color: var(--muted); }
+    .max-btn {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .max-btn:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+    .max-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .builder-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .q-ch-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .extra-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .extra-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .extra-info strong { color: var(--accent); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .extra-modal {
+      max-width: 500px !important;
+    }
+    .extra-modal-section { margin-bottom: 14px; }
+    .extra-modal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .extra-modal-row label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .extra-modal-row small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .extra-modal-row input[type="number"] {
+      width: 72px;
+      height: 34px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      color: var(--primary);
+    }
+    .extra-quick-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Computer Networks Exam Simulator</span>
+        <span class="brand-sub">CSC214 &middot; 44 MCQ, 44 True/False &amp; 44 Fill in the Blank</span>
+      </div>
+      <div class="topbar-stats hidden" id="examHeaderStats">
+        <span class="pill" id="answeredCounter">Answered: 0 / 132</span>
+        <span class="pill" id="timerBadge">00:00</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btnBackHome">Menu</button>
+      </div>
+    </div>
+    <div class="progress-wrap hidden" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START VIEW -->
+    <section class="card hero" id="startView">
+      <span class="hero-badge">Exam Prep &middot; Interactive Grading</span>
+      <h1>Computer Networks Practice Exam</h1>
+      <p>Pick the chapters you want, choose any mix and exact number of MCQ, True/False, and Fill-in-the-Blank questions, then submit for instant grading with explanations in Egyptian Arabic.</p>
+
+      <div class="builder-box" id="examBuilder">
+        <div class="builder-section">
+          <div class="builder-head">
+            <span class="builder-label">1. Select Chapters</span>
+            <div class="builder-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnAllChapters">All</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearChapters">Clear</button>
+            </div>
+          </div>
+          <div class="chip-grid" id="chapterChips"></div>
+        </div>
+
+        <div class="builder-section">
+          <div class="builder-head">
+            <span class="builder-label">2. Question Types &amp; Count per Type</span>
+            <div class="builder-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnSetAllMax">Set All Max</button>
+            </div>
+          </div>
+          <div class="type-rows">
+            <div class="type-row enabled" id="row-mcq">
+              <label class="type-row-left">
+                <input type="checkbox" id="chk-mcq" checked>
+                <span>Multiple Choice (MCQ)</span>
+                <span class="type-avail" id="avail-mcq">(44 available)</span>
+              </label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="dec-mcq" aria-label="Decrease MCQ">-</button>
+                <input type="number" class="count-input" id="cnt-mcq" min="0" max="44" value="44">
+                <button type="button" class="step-btn" id="inc-mcq" aria-label="Increase MCQ">+</button>
+                <button type="button" class="max-btn" id="max-mcq">Max</button>
+              </div>
+            </div>
+
+            <div class="type-row enabled" id="row-tf">
+              <label class="type-row-left">
+                <input type="checkbox" id="chk-tf" checked>
+                <span>True / False</span>
+                <span class="type-avail" id="avail-tf">(44 available)</span>
+              </label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="dec-tf" aria-label="Decrease True/False">-</button>
+                <input type="number" class="count-input" id="cnt-tf" min="0" max="44" value="44">
+                <button type="button" class="step-btn" id="inc-tf" aria-label="Increase True/False">+</button>
+                <button type="button" class="max-btn" id="max-tf">Max</button>
+              </div>
+            </div>
+
+            <div class="type-row enabled" id="row-fib">
+              <label class="type-row-left">
+                <input type="checkbox" id="chk-fib" checked>
+                <span>Fill in the Blank / Define</span>
+                <span class="type-avail" id="avail-fib">(44 available)</span>
+              </label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="dec-fib" aria-label="Decrease Fill in the Blank">-</button>
+                <input type="number" class="count-input" id="cnt-fib" min="0" max="44" value="44">
+                <button type="button" class="step-btn" id="inc-fib" aria-label="Increase Fill in the Blank">+</button>
+                <button type="button" class="max-btn" id="max-fib">Max</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-summary">
+            <span id="builderTotalText">Total Exam: 132 questions</span>
+            <span id="builderBreakdownText" style="font-size:0.82rem; color:var(--muted); font-weight:600;">44 MCQ &middot; 44 T/F &middot; 44 Fill</span>
+          </div>
+          <div class="extra-bar">
+            <span class="extra-info" id="extraCountInfo">Bank: <strong>132</strong> questions (0 extra added)</span>
+            <div class="builder-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetExtra" disabled>Reset Extra</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnGenerateExtra">+ Add Extra Questions (1,200 Bank)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-options">
+        <label class="toggle-label">
+          <input type="checkbox" id="shuffleToggle">
+          Shuffle question order
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-accent btn-lg" id="btnStartExam">Start Exam</button>
+    </section>
+
+    <!-- EXAM / RESULTS VIEW -->
+    <section class="hidden" id="examView">
+      <!-- Score summary shown only after submit -->
+      <div class="card score-card hidden" id="scoreCard">
+        <div class="score-ring" id="scorePercent">0%</div>
+        <div class="score-grade" id="scoreGrade">Review Needed</div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="stat-val" id="statFraction">0/0</div><div class="stat-lbl">Score</div></div>
+          <div class="stat-box"><div class="stat-val ok" id="statCorrect">0</div><div class="stat-lbl">Correct</div></div>
+          <div class="stat-box"><div class="stat-val bad" id="statWrong">0</div><div class="stat-lbl">Wrong</div></div>
+          <div class="stat-box"><div class="stat-val warn" id="statSkip">0</div><div class="stat-lbl">Skipped</div></div>
+          <div class="stat-box"><div class="stat-val" id="statTime">00:00</div><div class="stat-lbl">Time</div></div>
+        </div>
+        <div class="filter-tabs" id="resultFilters">
+          <button type="button" class="tab-btn active" data-filter="all">All</button>
+          <button type="button" class="tab-btn" data-filter="wrong">Wrong Only</button>
+          <button type="button" class="tab-btn" data-filter="skip">Skipped Only</button>
+          <button type="button" class="tab-btn" data-filter="correct">Correct Only</button>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="btnRetakeWrong">Retake Wrong &amp; Skipped</button>
+          <button type="button" class="btn btn-primary" id="btnRetakeAll">Retake Exam</button>
+          <button type="button" class="btn btn-outline" id="btnChangeMode">Change Mode</button>
+        </div>
+      </div>
+
+      <!-- Navigator palette -->
+      <div class="nav-panel">
+        <div class="nav-header">
+          <span>Question Navigator</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnToggleNav">Hide</button>
+        </div>
+        <div class="q-nav-grid" id="qNavGrid"></div>
+      </div>
+
+      <!-- Questions container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Sticky bottom submit bar -->
+      <div class="submit-bar" id="submitBar">
+        <span style="font-size:0.9rem; font-weight:600; color:var(--muted);" id="submitStatusText">Answered 0 of 132 questions</span>
+        <button type="button" class="btn btn-accent" id="btnSubmitExam">Submit &amp; Grade Exam</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unanswered confirmation modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3>Submit exam now?</h3>
+      <p id="confirmModalText">You still have unanswered questions.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnModalCancel">Keep Solving</button>
+        <button type="button" class="btn btn-accent btn-sm" id="btnModalConfirm">Submit Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Extra Questions Modal -->
+  <div class="modal-backdrop" id="extraModal">
+    <div class="modal extra-modal">
+      <h3>Add Extra Practice Questions</h3>
+      <p style="margin-bottom:12px;">Choose chapter(s) and how many extra questions to add to your exam bank from each part (300 extra per chapter: 100 MCQ + 100 T/F + 100 Fill).</p>
+
+      <div class="extra-modal-section">
+        <div class="builder-head" style="margin-bottom:8px;">
+          <span class="builder-label">Chapters</span>
+          <div class="builder-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnExtraAllCh">All</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExtraClearCh">Clear</button>
+          </div>
+        </div>
+        <div class="chip-grid" id="extraChapterChips"></div>
+      </div>
+
+      <div class="extra-modal-section">
+        <div class="extra-modal-row">
+          <div>
+            <label for="add-mcq">Multiple Choice (MCQ)</label>
+            <small id="extra-avail-mcq">400 remaining</small>
+          </div>
+          <input type="number" id="add-mcq" min="0" max="400" value="10">
+        </div>
+        <div class="extra-modal-row">
+          <div>
+            <label for="add-tf">True / False</label>
+            <small id="extra-avail-tf">400 remaining</small>
+          </div>
+          <input type="number" id="add-tf" min="0" max="400" value="10">
+        </div>
+        <div class="extra-modal-row">
+          <div>
+            <label for="add-fib">Fill in the Blank / Define</label>
+            <small id="extra-avail-fib">400 remaining</small>
+          </div>
+          <input type="number" id="add-fib" min="0" max="400" value="10">
+        </div>
+        <div class="extra-quick-btns">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExtraPreset5">+5 each</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExtraPreset20">+20 each</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExtraPreset50">+50 each</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExtraPresetAll">Add All Remaining</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnExtraCancel">Cancel</button>
+        <button type="button" class="btn btn-accent btn-sm" id="btnExtraConfirm">Add Questions</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      // ===================== MCQ 1-44 =====================
+      {
+        id: "mcq-1", type: "mcq", num: 1,
+        q: "Which part of a MAC address identifies the manufacturer of the network card, and what is its length?",
+        options: ["OUI, 2 bytes (16 bits)", "OUI, 3 bytes (24 bits)", "VID, 3 bytes (24 bits)", "NIC ID, 6 bytes (48 bits)"],
+        answer: 1,
+        exp: "أول نصف من الـ <span class='ltr-inline'>MAC address</span> اسمه <span class='ltr-inline'>OUI (Organizationally Unique Identifier)</span> وبيحدد الشركة المصنّعة للكارت، وطوله <span class='ltr-inline'>3 bytes (24 bits)</span>."
+      },
+      {
+        id: "mcq-2", type: "mcq", num: 2,
+        q: "What is the correct length and format of a MAC address?",
+        options: ["32 bits, 4 bytes, 8 decimal digits", "48 bits, 6 bytes, 12 hexadecimal characters", "48 bits, 8 bytes, 12 binary digits", "128 bits, 16 bytes, 32 hexadecimal characters"],
+        answer: 1,
+        exp: "الـ <span class='ltr-inline'>MAC address</span> طوله <span class='ltr-inline'>48 bits</span> يعني <span class='ltr-inline'>6 bytes</span>، وبيتكتب بنظام <span class='ltr-inline'>Hexadecimal</span> في صورة <span class='ltr-inline'>12</span> خانة."
+      },
+      {
+        id: "mcq-3", type: "mcq", num: 3,
+        q: "Where does a device store the MAC addresses it has learned, viewable using <code>arp -a</code>?",
+        options: ["Routing table", "MAC address table", "ARP table (ARP cache)", "Startup configuration"],
+        answer: 2,
+        exp: "الجهاز بيحتفظ بالـ <span class='ltr-inline'>MAC addresses</span> اللي عرفها جوه الـ <span class='ltr-inline'>ARP table (ARP cache)</span>، وتقدر تشوفه بأمر <span class='ltr-inline'><code>arp -a</code></span>."
+      },
+      {
+        id: "mcq-4", type: "mcq", num: 4,
+        q: "The area of a network in which a broadcast sent by one device is received by every other device is called a:",
+        options: ["Collision domain", "Broadcast domain", "Local route", "Management plane"],
+        answer: 1,
+        exp: "المنطقة اللي رسالة الـ <span class='ltr-inline'>Broadcast</span> بتوصل فيها لكل الأجهزة هي الـ <span class='ltr-inline'>Broadcast domain</span> (اللي بيفصلها الراوتر أو الـ <span class='ltr-inline'>VLAN</span>)."
+      },
+      {
+        id: "mcq-5", type: "mcq", num: 5,
+        q: "When a switch receives a frame whose destination MAC is not in its table and forwards it out of every other port, this is called:",
+        options: ["Filtering", "Aging", "Tagging", "Flooding"],
+        answer: 3,
+        exp: "لما السويتش مش بيعرف عنوان الوجهة في جدوله، بيبعت نسخة من الفريم لكل البورتات التانية (ماعدا اللي جت منه)، وده اسمه <span class='ltr-inline'>Flooding</span>."
+      },
+      {
+        id: "mcq-6", type: "mcq", num: 6,
+        q: "Which switching mode receives the entire frame, performs a CRC check, and only then forwards it?",
+        options: ["Store-and-forward", "Cut-through", "Fragment-free", "Fast-forward"],
+        answer: 0,
+        exp: "وضع <span class='ltr-inline'>Store-and-forward</span> بيستلم الفريم كله الأول ويتأكد من سلامته باستخدام <span class='ltr-inline'>CRC</span> وبعدين يمرره."
+      },
+      {
+        id: "mcq-7", type: "mcq", num: 7,
+        q: "What is the name and default value of the period after which an inactive MAC address is removed from a switch table?",
+        options: ["Hold-down timer; 180 seconds", "Aging time; 300 seconds", "Dead interval; 60 seconds", "Lease time; 86400 seconds"],
+        answer: 1,
+        exp: "المدة اللي بعدها السويتش بيمسح الـ <span class='ltr-inline'>MAC</span> الخامل من الجدول اسمها <span class='ltr-inline'>Aging time</span> وقيمتها الافتراضية <span class='ltr-inline'>300</span> ثانية (5 دقائق)."
+      },
+      {
+        id: "mcq-8", type: "mcq", num: 8,
+        q: "Which pair of switch commands displays the MAC address table and deletes all dynamically learned entries, respectively?",
+        options: ["show arp; clear arp-cache", "show vlan brief; delete vlan.dat", "show mac address-table; clear mac address-table dynamic", "show ip route; clear ip route *"],
+        answer: 2,
+        exp: "لعرض الجدول نستخدم <span class='ltr-inline'><code>show mac address-table</code></span>، ولمسح العناوين المتعلّمة ديناميكياً نستخدم <span class='ltr-inline'><code>clear mac address-table dynamic</code></span>."
+      },
+      {
+        id: "mcq-9", type: "mcq", num: 9,
+        q: "Which two ICMP message types are used by the <code>ping</code> utility to test device reachability?",
+        options: ["ARP Request and ARP Reply", "ICMP Echo Request and ICMP Echo Reply", "TCP SYN and TCP ACK", "DHCP Discover and DHCP Offer"],
+        answer: 1,
+        exp: "أداة <span class='ltr-inline'><code>ping</code></span> بتشتغل ببروتوكول <span class='ltr-inline'>ICMP</span> وبتبعت <span class='ltr-inline'>Echo Request</span> وتستقبل <span class='ltr-inline'>Echo Reply</span>."
+      },
+      {
+        id: "mcq-10", type: "mcq", num: 10,
+        q: "Which devices combine all connected devices into a single collision domain instead of separating them?",
+        options: ["Switches and routers", "Bridges and Layer 3 switches", "Hubs and repeaters", "Routers and firewalls"],
+        answer: 2,
+        exp: "الـ <span class='ltr-inline'>Hubs</span> والـ <span class='ltr-inline'>Repeaters</span> أجهزة <span class='ltr-inline'>Layer 1</span> ما بتفصلش التصادم، فكل الأجهزة عليها بتكون في <span class='ltr-inline'>Collision domain</span> واحد."
+      },
+      {
+        id: "mcq-11", type: "mcq", num: 11,
+        q: "Which access method listens before sending, sends a jamming signal upon collision, and waits a random time before retrying?",
+        options: ["CSMA/CD", "CSMA/CA", "Token Passing", "Half-duplex polling"],
+        answer: 0,
+        exp: "طريقة <span class='ltr-inline'>CSMA/CD</span> (في الإيثرنت السلكي) بتسمع قبل الإرسال، ولو حصل تصادم بتبعت <span class='ltr-inline'>Jamming signal</span> وتستنى وقت عشوائي."
+      },
+      {
+        id: "mcq-12", type: "mcq", num: 12,
+        q: "An IPv4 address is divided into four sections called ________, each holding ________ bits.",
+        options: ["Bytes; 4", "Nibbles; 8", "Segments; 16", "Octets; 8"],
+        answer: 3,
+        exp: "عنوان <span class='ltr-inline'>IPv4</span> متقسم إلى 4 أجزاء اسمها <span class='ltr-inline'>Octets</span>، كل واحد <span class='ltr-inline'>8 bits</span> فالمجموع <span class='ltr-inline'>32 bits</span>."
+      },
+      {
+        id: "mcq-13", type: "mcq", num: 13,
+        q: "The total count of binary 1s in a subnet mask, written after a slash next to the IP address, is called the:",
+        options: ["Default gateway", "Prefix (prefix length)", "Host ID", "Broadcast address"],
+        answer: 1,
+        exp: "عدد الوحايد في الـ <span class='ltr-inline'>Subnet mask</span> بالباينري (زي <span class='ltr-inline'>/24</span>) اسمه <span class='ltr-inline'>Prefix length</span>."
+      },
+      {
+        id: "mcq-14", type: "mcq", num: 14,
+        q: "Which technique allows devices with private IP addresses to reach the internet through a router's single public address?",
+        options: ["ARP", "VLSM", "NAT (Network Address Translation)", "DNS"],
+        answer: 2,
+        exp: "تقنية <span class='ltr-inline'>NAT</span> هي اللي بترجم عناوين الـ <span class='ltr-inline'>Private IP</span> الداخلية إلى <span class='ltr-inline'>Public IP</span> واحد عشان الأجهزة تطلع إنترنت."
+      },
+      {
+        id: "mcq-15", type: "mcq", num: 15,
+        q: "What is the private IPv4 address range for Class B?",
+        options: ["10.0.0.0 – 10.255.255.255", "172.16.0.0 – 172.31.255.255", "192.168.0.0 – 192.168.255.255", "169.254.0.0 – 169.254.255.255"],
+        answer: 1,
+        exp: "رينج الـ <span class='ltr-inline'>Private IP</span> لـ <span class='ltr-inline'>Class B</span> هو <span class='ltr-inline'>172.16.0.0</span> إلى <span class='ltr-inline'>172.31.255.255</span>."
+      },
+      {
+        id: "mcq-16", type: "mcq", num: 16,
+        q: "Dividing one large network into smaller sub-networks to reduce wasted IP addresses is called:",
+        options: ["Summarization", "Flooding", "Trunking", "Subnetting"],
+        answer: 3,
+        exp: "تقسيم شبكة كبيرة إلى شبكات فرعية أصغر لتقليل هدر العناوين هو الـ <span class='ltr-inline'>Subnetting</span>."
+      },
+      {
+        id: "mcq-17", type: "mcq", num: 17,
+        q: "A LAN can be defined more specifically as a single:",
+        options: ["Broadcast domain", "Collision domain", "Routing loop", "Host route"],
+        answer: 0,
+        exp: "الـ <span class='ltr-inline'>LAN</span> الواحدة بتتعرّف تقنياً بأنها <span class='ltr-inline'>Broadcast domain</span> واحد."
+      },
+      {
+        id: "mcq-18", type: "mcq", num: 18,
+        q: "A switchport that carries traffic for a single VLAN and usually connects to end devices like PCs is called a(n):",
+        options: ["Trunk port", "Access port", "Console port", "Native port"],
+        answer: 1,
+        exp: "الـ <span class='ltr-inline'>Access port</span> بيشتغل على <span class='ltr-inline'>VLAN</span> واحدة بس وبيوصل الأجهزة العادية زي الكمبيوتر."
+      },
+      {
+        id: "mcq-19", type: "mcq", num: 19,
+        q: "A switchport that carries traffic for multiple VLANs using IEEE 802.1Q tagging is called a(n):",
+        options: ["Access port", "Auxiliary port", "Trunk port", "Serial port"],
+        answer: 2,
+        exp: "الـ <span class='ltr-inline'>Trunk port</span> بيشيل بيانات أكتر من <span class='ltr-inline'>VLAN</span> على كابل واحد باستخدام <span class='ltr-inline'>802.1Q tagging</span>."
+      },
+      {
+        id: "mcq-20", type: "mcq", num: 20,
+        q: "Assigning a unique VLAN ID to each frame so switches can track VLAN membership across the network is known as:",
+        options: ["Frame tagging", "Subnetting", "Aging", "Forwarding"],
+        answer: 0,
+        exp: "إضافة رقم <span class='ltr-inline'>VLAN ID</span> مميز لكل فريم عشان السويتشات تعرف هو تبع أنهي شبكة اسمه <span class='ltr-inline'>Frame tagging</span>."
+      },
+      {
+        id: "mcq-21", type: "mcq", num: 21,
+        q: "Where is the IEEE 802.1Q tag inserted in an Ethernet frame, and how long is it?",
+        options: ["Before Destination MAC; 2 bytes", "After FCS; 4 bytes", "Between Source MAC and Type/Length; 4 bytes", "Inside the payload; 8 bytes"],
+        answer: 2,
+        exp: "الـ <span class='ltr-inline'>802.1Q tag</span> طوله <span class='ltr-inline'>4 bytes (32 bits)</span> وبيتحط بين <span class='ltr-inline'>Source MAC</span> و <span class='ltr-inline'>Type/Length</span>."
+      },
+      {
+        id: "mcq-22", type: "mcq", num: 22,
+        q: "Which VLAN's frames cross a trunk link without an 802.1Q tag?",
+        options: ["Voice VLAN", "Data VLAN", "Native VLAN", "Extended VLAN"],
+        answer: 2,
+        exp: "الـ <span class='ltr-inline'>Native VLAN</span> هي الوحيدة اللي فريماتها بتعدي الـ <span class='ltr-inline'>Trunk</span> من غير <span class='ltr-inline'>Tag</span> (<span class='ltr-inline'>Untagged</span>)."
+      },
+      {
+        id: "mcq-23", type: "mcq", num: 23,
+        q: "The passage between different networks through which traffic must travel to leave its local network is the:",
+        options: ["Default gateway", "Loopback address", "Subnet mask", "Console port"],
+        answer: 0,
+        exp: "البوابة أو المخرج اللي الجهاز بيبعت له الترافيك عشان يخرج لشبكة تانية هو الـ <span class='ltr-inline'>Default gateway</span>."
+      },
+      {
+        id: "mcq-24", type: "mcq", num: 24,
+        q: "Which command controls which VLANs are permitted to pass over a trunk link?",
+        options: ["switchport mode access", "switchport trunk allowed vlan", "show vlan brief", "encapsulation dot1Q"],
+        answer: 1,
+        exp: "للتحكم في الـ <span class='ltr-inline'>VLANs</span> المسموح بمرورها على الـ <span class='ltr-inline'>Trunk</span> بنستخدم <span class='ltr-inline'><code>switchport trunk allowed vlan</code></span>."
+      },
+      {
+        id: "mcq-25", type: "mcq", num: 25,
+        q: "Which command configures a switchport as a trunk link in interface configuration mode?",
+        options: ["switchport mode trunk", "switchport access trunk", "interface trunk enable", "ip route trunk"],
+        answer: 0,
+        exp: "لتحويل بورت إلى <span class='ltr-inline'>Trunk</span> بنكتب <span class='ltr-inline'><code>switchport mode trunk</code></span> جوه إعدادات البورت."
+      },
+      {
+        id: "mcq-26", type: "mcq", num: 26,
+        q: "On a router sub-interface, which command enables sending and receiving frames tagged for VLAN 10?",
+        options: ["switchport access vlan 10", "vlan 10 enable", "encapsulation dot1Q 10", "ip default-gateway 10"],
+        answer: 2,
+        exp: "في <span class='ltr-inline'>Router-on-a-Stick</span> بنفعّل التاجنج على الـ <span class='ltr-inline'>Sub-interface</span> بأمر <span class='ltr-inline'><code>encapsulation dot1Q 10</code></span>."
+      },
+      {
+        id: "mcq-27", type: "mcq", num: 27,
+        q: "In the routing table line <code>172.16.2.0 /24, 172.16.4.2 (R2), Gig0/1</code>, what are <code>172.16.4.2</code> and <code>Gig0/1</code>?",
+        options: ["Exit interface and network ID", "Next hop and exit interface", "Local route and broadcast address", "Default gateway and native VLAN"],
+        answer: 1,
+        exp: "<span class='ltr-inline'>172.16.4.2</span> هو عنوان الراوتر التالي (<span class='ltr-inline'>Next hop</span>)، و <span class='ltr-inline'>Gig0/1</span> هو البورت اللي الحزمة هتخرج منه (<span class='ltr-inline'>Exit interface</span>)."
+      },
+      {
+        id: "mcq-28", type: "mcq", num: 28,
+        q: "What is the first address of a network (where every host bit is 0) called?",
+        options: ["Broadcast address", "First usable host", "Local address", "Network ID"],
+        answer: 3,
+        exp: "أول عنوان في الشبكة (كل بتات الـ <span class='ltr-inline'>Host</span> أصفار) اسمه <span class='ltr-inline'>Network ID</span>."
+      },
+      {
+        id: "mcq-29", type: "mcq", num: 29,
+        q: "In a Cisco routing table, what do the codes <code>C</code> and <code>L</code> represent?",
+        options: ["C = Connected route; L = Local route (/32)", "C = Classful route; L = Loopback route", "C = Console route; L = Learned dynamic route", "C = Cost; L = Longest prefix"],
+        answer: 0,
+        exp: "الكود <span class='ltr-inline'>C</span> معناه <span class='ltr-inline'>Connected</span> (الشبكة المتصلة بالبورت)، و <span class='ltr-inline'>L</span> معناه <span class='ltr-inline'>Local</span> (عنوان IP البورت نفسه بـ <span class='ltr-inline'>/32</span>)."
+      },
+      {
+        id: "mcq-30", type: "mcq", num: 30,
+        q: "A network not directly connected to a router is called a ________, and a manually entered route to it is marked ________.",
+        options: ["Local network; L", "Remote network; S", "Connected network; C", "Default network; D"],
+        answer: 1,
+        exp: "الشبكة البعيدة اسمها <span class='ltr-inline'>Remote network</span>، والمسار اليدوي ليها (<span class='ltr-inline'>Static route</span>) بياخد الكود <span class='ltr-inline'>S</span>."
+      },
+      {
+        id: "mcq-31", type: "mcq", num: 31,
+        q: "How does a static default route appear in a routing table?",
+        options: ["255.255.255.255/32 with code L", "127.0.0.1/8 with code C", "0.0.0.0/0 with code S*", "192.168.0.0/24 with code R"],
+        answer: 2,
+        exp: "المسار الافتراضي (<span class='ltr-inline'>Default route</span>) بيتكتب <span class='ltr-inline'><code>0.0.0.0/0</code></span> وبيظهر بكود <span class='ltr-inline'><code>S*</code></span>."
+      },
+      {
+        id: "mcq-32", type: "mcq", num: 32,
+        q: "In a static route entry showing <code>[1/0]</code>, what do <code>1</code> and <code>0</code> represent?",
+        options: ["1 = Metric; 0 = Administrative distance", "1 = Hop count; 0 = Subnet mask", "1 = Prefix; 0 = VLAN ID", "1 = Administrative distance; 0 = Metric"],
+        answer: 3,
+        exp: "الرقم الأول <span class='ltr-inline'>1</span> هو <span class='ltr-inline'>Administrative Distance (AD)</span>، والرقم التاني <span class='ltr-inline'>0</span> هو <span class='ltr-inline'>Metric</span>."
+      },
+      {
+        id: "mcq-33", type: "mcq", num: 33,
+        q: "Which value represents path cost inside a single routing protocol, and which value is preferred?",
+        options: ["Metric; lower is better", "Metric; higher is better", "Administrative distance; higher is better", "TTL; lower is better"],
+        answer: 0,
+        exp: "تكلفة المسار جوه نفس بروتوكول التوجيه هي الـ <span class='ltr-inline'>Metric</span>، والأقل دايماً هو الأفضل."
+      },
+      {
+        id: "mcq-34", type: "mcq", num: 34,
+        q: "When multiple routes match a destination, in what fixed order does the router select the best path?",
+        options: ["Lowest metric → Lowest AD → Longest prefix", "Lowest AD → Longest prefix → Lowest metric", "Longest prefix match → Lowest AD → Lowest metric", "Highest prefix → Highest AD → Lowest metric"],
+        answer: 2,
+        exp: "الترتيب ثابت دايماً: (1) <span class='ltr-inline'>Longest prefix match</span> ← (2) <span class='ltr-inline'>Lowest AD</span> ← (3) <span class='ltr-inline'>Lowest Metric</span>."
+      },
+      {
+        id: "mcq-35", type: "mcq", num: 35,
+        q: "The core operating system that runs Cisco routers and Catalyst switches is called:",
+        options: ["Cisco CLI", "Cisco IOS", "Cisco POST", "Cisco NVRAM"],
+        answer: 1,
+        exp: "نظام التشغيل الأساسي على راوترات وسويتشات سيسكو هو <span class='ltr-inline'>Cisco IOS (Internetwork Operating System)</span>."
+      },
+      {
+        id: "mcq-36", type: "mcq", num: 36,
+        q: "Configuring a device via a separate management link independent of the normal data network is called:",
+        options: ["In-band management", "Out-of-band management", "Remote routing", "Frame tagging"],
+        answer: 1,
+        exp: "إدارة الجهاز عبر كابل منفصل زي الـ <span class='ltr-inline'>Console</span> مش معتمد على الشبكة العادية اسمها <span class='ltr-inline'>Out-of-band management</span>."
+      },
+      {
+        id: "mcq-37", type: "mcq", num: 37,
+        q: "Which cable has eight wires reversed from one end to the other and connects a PC serial port to a console port?",
+        options: ["Straight-through cable", "Crossover cable", "Rollover (rolled) cable", "Coaxial cable"],
+        answer: 2,
+        exp: "كابل الـ <span class='ltr-inline'>Rollover (rolled)</span> أسلاكه التمانية معكوسة، وبيستخدم لتوصيل الكمبيوتر بـ <span class='ltr-inline'>Console port</span>."
+      },
+      {
+        id: "mcq-38", type: "mcq", num: 38,
+        q: "The hardware check that a switch performs when powered on before loading the IOS is the:",
+        options: ["Setup mode", "Bootstrap", "POST (Power-On Self-Test)", "Aging check"],
+        answer: 2,
+        exp: "أول فحص للهاردوير عند تشغيل السويتش قبل تحميل الـ <span class='ltr-inline'>IOS</span> هو <span class='ltr-inline'>POST (Power-On Self-Test)</span>."
+      },
+      {
+        id: "mcq-39", type: "mcq", num: 39,
+        q: "Which memory stores the Cisco IOS image, and which stores the startup configuration?",
+        options: ["Flash stores IOS; NVRAM stores startup-config", "RAM stores IOS; Flash stores startup-config", "ROM stores startup-config; RAM stores IOS", "NVRAM stores IOS; ROM stores startup-config"],
+        answer: 0,
+        exp: "ذاكرة الـ <span class='ltr-inline'>Flash</span> بتحفظ نسخة الـ <span class='ltr-inline'>IOS</span>، وذاكرة الـ <span class='ltr-inline'>NVRAM</span> بتحفظ ملف الـ <span class='ltr-inline'>startup-config</span>."
+      },
+      {
+        id: "mcq-40", type: "mcq", num: 40,
+        q: "The interactive configuration dialog that starts when no valid startup config exists is called ________, started manually with ________.",
+        options: ["User mode; enable", "Setup mode; setup", "Config mode; conf t", "ROMMON; reload"],
+        answer: 1,
+        exp: "وضع الحوار التفاعلي عند غياب ملف الإعدادات اسمه <span class='ltr-inline'>Setup mode</span> وتقدر تشغله يدوياً بأمر <span class='ltr-inline'><code>setup</code></span>."
+      },
+      {
+        id: "mcq-41", type: "mcq", num: 41,
+        q: "Which CLI mode has a prompt ending in <code>&gt;</code> and allows limited viewing without changing configuration?",
+        options: ["Global configuration mode", "Privileged EXEC mode", "User EXEC mode", "Interface configuration mode"],
+        answer: 2,
+        exp: "وضع <span class='ltr-inline'>User EXEC mode</span> بينتهي بـ <span class='ltr-inline'><code>&gt;</code></span> ويسمح بأوامر عرض بسيطة بدون أي تعديل."
+      },
+      {
+        id: "mcq-42", type: "mcq", num: 42,
+        q: "The active configuration in RAM is ________, and the saved file loaded at reboot is ________.",
+        options: ["running-config; startup-config", "startup-config; running-config", "vlan.dat; ios.bin", "flash-config; ram-config"],
+        answer: 0,
+        exp: "الإعدادات الشغالة حالياً في الـ <span class='ltr-inline'>RAM</span> هي <span class='ltr-inline'><code>running-config</code></span>، والملف المحفوظ اللي بيتحمّل بعد الريستارت هو <span class='ltr-inline'><code>startup-config</code></span>."
+      },
+      {
+        id: "mcq-43", type: "mcq", num: 43,
+        q: "Which command converts plain-text passwords in the configuration into type 7 format?",
+        options: ["enable secret", "password encrypt all", "service password-encryption", "crypto key generate"],
+        answer: 2,
+        exp: "أمر <span class='ltr-inline'><code>service password-encryption</code></span> بيحوّل كلمات المرور النصية إلى صيغة مشفرة <span class='ltr-inline'>type 7</span>."
+      },
+      {
+        id: "mcq-44", type: "mcq", num: 44,
+        q: "How is the password configured with <code>enable secret</code> always stored?",
+        options: ["Plain text", "Type 7 (weak encryption)", "Encrypted with MD5 (type 5)", "Unsaved in RAM only"],
+        answer: 2,
+        exp: "كلمة مرور <span class='ltr-inline'><code>enable secret</code></span> دايماً بتتحفظ مشفرة بتقنية <span class='ltr-inline'>MD5 (type 5)</span> والأقوى من <span class='ltr-inline'>enable password</span>."
+      },
+
+      // ===================== TRUE / FALSE 1-44 =====================
+      { id: "tf-1", type: "tf", num: 1, q: "The OUI makes up the manufacturer half of a MAC address and is 3 bytes (24 bits) long.", options: ["True", "False"], answer: 0, exp: "صح! الـ <span class='ltr-inline'>OUI</span> هو أول <span class='ltr-inline'>3 bytes (24 bits)</span> وبيحدد الشركة المصنّعة." },
+      { id: "tf-2", type: "tf", num: 2, q: "A MAC address is 32 bits long and written as 8 hexadecimal characters.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>MAC address</span> طوله <span class='ltr-inline'>48 bits</span> وبيتكتب في صورة <span class='ltr-inline'>12</span> خانة <span class='ltr-inline'>Hex</span> (الـ 32 بت ده الـ IPv4)." },
+      { id: "tf-3", type: "tf", num: 3, q: "The ARP cache (ARP table) on a device can be viewed using the command <code>arp -a</code>.", options: ["True", "False"], answer: 0, exp: "صح! الأمر <span class='ltr-inline'><code>arp -a</code></span> بيعرض جدول الـ <span class='ltr-inline'>ARP</span>." },
+      { id: "tf-4", type: "tf", num: 4, q: "A collision domain is the area where a broadcast sent by one device is received by every other device.", options: ["True", "False"], answer: 1, exp: "غلط! ده تعريف الـ <span class='ltr-inline'>Broadcast domain</span> مش الـ <span class='ltr-inline'>Collision domain</span>." },
+      { id: "tf-5", type: "tf", num: 5, q: "When a switch sends an unknown unicast frame out of every port except the incoming port, this is called flooding.", options: ["True", "False"], answer: 0, exp: "صح! السويتش بيعمل <span class='ltr-inline'>Flooding</span> لما ميعرفش الوجهة في جدوله." },
+      { id: "tf-6", type: "tf", num: 6, q: "Store-and-forward switching checks the entire frame with a CRC before forwarding it.", options: ["True", "False"], answer: 0, exp: "صح! <span class='ltr-inline'>Store-and-forward</span> بيفحص الفريم كله بـ <span class='ltr-inline'>CRC</span> قبل الإرسال." },
+      { id: "tf-7", type: "tf", num: 7, q: "The default aging time for a MAC address in a switch table is 60 seconds.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>Aging time</span> الافتراضي هو <span class='ltr-inline'>300</span> ثانية مش 60." },
+      { id: "tf-8", type: "tf", num: 8, q: "<code>clear mac address-table dynamic</code> deletes all dynamically learned entries from the switch MAC table.", options: ["True", "False"], answer: 0, exp: "صح! ده الأمر المستخدم لمسح الإدخالات الديناميكية فقط." },
+      { id: "tf-9", type: "tf", num: 9, q: "<code>ping</code> uses ICMP Echo Request and ICMP Echo Reply messages to test reachability.", options: ["True", "False"], answer: 0, exp: "صح! أداة <span class='ltr-inline'><code>ping</code></span> بتعتمد على الرسالتين دول من <span class='ltr-inline'>ICMP</span>." },
+      { id: "tf-10", type: "tf", num: 10, q: "Hubs and repeaters separate connected devices into individual collision domains.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>Hubs</span> والـ <span class='ltr-inline'>Repeaters</span> بيجمعوا كل الأجهزة في <span class='ltr-inline'>Collision domain</span> واحد." },
+      { id: "tf-11", type: "tf", num: 11, q: "CSMA/CD sends a jamming signal when a collision occurs and waits a random time before retrying.", options: ["True", "False"], answer: 0, exp: "صح! ده سلوك <span class='ltr-inline'>CSMA/CD</span> عند حدوث تصادم." },
+      { id: "tf-12", type: "tf", num: 12, q: "An IPv4 address consists of four octets, each holding 8 bits, for a total of 32 bits.", options: ["True", "False"], answer: 0, exp: "صح! 4 × 8 = 32 بت." },
+      { id: "tf-13", type: "tf", num: 13, q: "The prefix length represents the total count of zeros in the binary subnet mask.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>Prefix length</span> بيمثل عدد الوحايد (1s) مش الأصفار (0s)." },
+      { id: "tf-14", type: "tf", num: 14, q: "NAT allows devices with private IP addresses to access the internet using a single public IP address.", options: ["True", "False"], answer: 0, exp: "صح! دي الوظيفة الأساسية للـ <span class='ltr-inline'>NAT</span>." },
+      { id: "tf-15", type: "tf", num: 15, q: "The private Class B IPv4 range spans from <code>172.16.0.0</code> to <code>172.31.255.255</code>.", options: ["True", "False"], answer: 0, exp: "صح! ده رينج الـ <span class='ltr-inline'>Private IP</span> الخاص بـ <span class='ltr-inline'>Class B</span>." },
+      { id: "tf-16", type: "tf", num: 16, q: "Subnetting combines several small networks into one huge network to increase broadcast traffic.", options: ["True", "False"], answer: 1, exp: "غلط! العكس تماماً: <span class='ltr-inline'>Subnetting</span> بيقسّم شبكة كبيرة لشبكات أصغر لتقليل الهدر والـ <span class='ltr-inline'>Broadcast</span>." },
+      { id: "tf-17", type: "tf", num: 17, q: "A LAN can be defined as a single broadcast domain.", options: ["True", "False"], answer: 0, exp: "صح! الشبكة المحلية <span class='ltr-inline'>LAN</span> بتعادل <span class='ltr-inline'>Broadcast domain</span> واحد." },
+      { id: "tf-18", type: "tf", num: 18, q: "An access port carries traffic for multiple VLANs simultaneously using 802.1Q tagging.", options: ["True", "False"], answer: 1, exp: "غلط! ده الـ <span class='ltr-inline'>Trunk port</span>. أما الـ <span class='ltr-inline'>Access port</span> فيشيل <span class='ltr-inline'>VLAN</span> واحدة فقط." },
+      { id: "tf-19", type: "tf", num: 19, q: "A trunk port typically connects switch-to-switch or switch-to-router links to carry multiple VLANs.", options: ["True", "False"], answer: 0, exp: "صح! الـ <span class='ltr-inline'>Trunk</span> بيربط السويتشات ببعض أو بالراوتر." },
+      { id: "tf-20", type: "tf", num: 20, q: "Frame tagging assigns a VLAN ID to frames so switches can track VLAN membership across trunks.", options: ["True", "False"], answer: 0, exp: "صح! ده دور الـ <span class='ltr-inline'>Frame tagging</span>." },
+      { id: "tf-21", type: "tf", num: 21, q: "The IEEE 802.1Q tag is 2 bytes long and is placed after the frame checksum.", options: ["True", "False"], answer: 1, exp: "غلط! طوله <span class='ltr-inline'>4 bytes</span> ومكانه بين <span class='ltr-inline'>Source MAC</span> و <span class='ltr-inline'>Type/Length</span>." },
+      { id: "tf-22", type: "tf", num: 22, q: "Frames belonging to the Native VLAN cross a trunk link without an 802.1Q tag.", options: ["True", "False"], answer: 0, exp: "صح! فريمات الـ <span class='ltr-inline'>Native VLAN</span> بتعدي <span class='ltr-inline'>Untagged</span>." },
+      { id: "tf-23", type: "tf", num: 23, q: "To leave one network and reach another, traffic must pass through the default gateway.", options: ["True", "False"], answer: 0, exp: "صح! الـ <span class='ltr-inline'>Default gateway</span> هو بوابة الخروج لأي شبكة تانية." },
+      { id: "tf-24", type: "tf", num: 24, q: "<code>switchport trunk allowed vlan</code> controls which VLANs can traverse a trunk link.", options: ["True", "False"], answer: 0, exp: "صح! ده الأمر المسؤول عن السماح أو منع <span class='ltr-inline'>VLANs</span> على الـ <span class='ltr-inline'>Trunk</span>." },
+      { id: "tf-25", type: "tf", num: 25, q: "To set a switchport as a trunk, you run <code>switchport mode access</code>.", options: ["True", "False"], answer: 1, exp: "غلط! لتحويله إلى <span class='ltr-inline'>Trunk</span> نستخدم <span class='ltr-inline'><code>switchport mode trunk</code></span>." },
+      { id: "tf-26", type: "tf", num: 26, q: "On a router sub-interface, <code>encapsulation dot1Q 10</code> handles frames tagged for VLAN 10.", options: ["True", "False"], answer: 0, exp: "صح! الأمر ده بيربط الـ <span class='ltr-inline'>Sub-interface</span> بالـ <span class='ltr-inline'>VLAN 10</span>." },
+      { id: "tf-27", type: "tf", num: 27, q: "In <code>172.16.2.0 /24, 172.16.4.2, Gig0/1</code>, <code>Gig0/1</code> is the exit interface and <code>172.16.4.2</code> is the next hop.", options: ["True", "False"], answer: 0, exp: "صح! <span class='ltr-inline'>Gig0/1</span> هو منفذ الخروج و <span class='ltr-inline'>172.16.4.2</span> هو الراوتر التالي." },
+      { id: "tf-28", type: "tf", num: 28, q: "In a network ID, every host bit is set to 1.", options: ["True", "False"], answer: 1, exp: "غلط! في الـ <span class='ltr-inline'>Network ID</span> كل بتات الـ <span class='ltr-inline'>Host</span> بتكون <span class='ltr-inline'>0</span> (لو كلها 1 يبقى ده <span class='ltr-inline'>Broadcast</span>)." },
+      { id: "tf-29", type: "tf", num: 29, q: "In a routing table, code <code>C</code> indicates a connected route and code <code>L</code> indicates a local <code>/32</code> route.", options: ["True", "False"], answer: 0, exp: "صح! <span class='ltr-inline'>C = Connected</span> و <span class='ltr-inline'>L = Local /32</span>." },
+      { id: "tf-30", type: "tf", num: 30, q: "A manually configured static route to a remote network is marked with the letter <code>R</code>.", options: ["True", "False"], answer: 1, exp: "غلط! المسار الـ <span class='ltr-inline'>Static</span> بياخد حرف <span class='ltr-inline'><code>S</code></span> (أما <span class='ltr-inline'>R</span> فده <span class='ltr-inline'>RIP</span>)." },
+      { id: "tf-31", type: "tf", num: 31, q: "A static default route is written as <code>0.0.0.0/0</code> and appears with code <code>S*</code>.", options: ["True", "False"], answer: 0, exp: "صح! <span class='ltr-inline'><code>0.0.0.0/0</code></span> بكود <span class='ltr-inline'><code>S*</code></span>." },
+      { id: "tf-32", type: "tf", num: 32, q: "In the static route value <code>[1/0]</code>, <code>1</code> is the administrative distance and <code>0</code> is the metric.", options: ["True", "False"], answer: 0, exp: "صح! الأول <span class='ltr-inline'>AD</span> والتاني <span class='ltr-inline'>Metric</span>." },
+      { id: "tf-33", type: "tf", num: 33, q: "When comparing route metrics inside a single routing protocol, a higher metric is preferred.", options: ["True", "False"], answer: 1, exp: "غلط! الأقل (<span class='ltr-inline'>Lower metric</span>) هو المسار الأفضل دايماً." },
+      { id: "tf-34", type: "tf", num: 34, q: "For best path selection, a router checks lowest AD before checking longest prefix match.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>Longest prefix match</span> بيتفحص الأول قبل أي حاجة." },
+      { id: "tf-35", type: "tf", num: 35, q: "Cisco IOS is the operating system that runs Cisco routers and Catalyst switches.", options: ["True", "False"], answer: 0, exp: "صح! هو نظام التشغيل الرسمي لأجهزة سيسكو." },
+      { id: "tf-36", type: "tf", num: 36, q: "Out-of-band management uses the normal production network connection to configure a device.", options: ["True", "False"], answer: 1, exp: "غلط! الـ <span class='ltr-inline'>Out-of-band</span> بيستخدم وصلة إدارة منفصلة مش الشبكة العادية." },
+      { id: "tf-37", type: "tf", num: 37, q: "A rollover cable connects a computer serial port to a device's console port.", options: ["True", "False"], answer: 0, exp: "صح! كابل الـ <span class='ltr-inline'>Rollover</span> للـ <span class='ltr-inline'>Console port</span>." },
+      { id: "tf-38", type: "tf", num: 38, q: "POST (Power-On Self-Test) runs before the Cisco IOS is loaded on a switch.", options: ["True", "False"], answer: 0, exp: "صح! بيفحص الهاردوير الأول قبل تحميل النظام." },
+      { id: "tf-39", type: "tf", num: 39, q: "The startup configuration is stored in Flash memory, and the IOS image is stored in NVRAM.", options: ["True", "False"], answer: 1, exp: "غلط! معكوسين: الـ <span class='ltr-inline'>IOS</span> في الـ <span class='ltr-inline'>Flash</span>، والـ <span class='ltr-inline'>startup-config</span> في الـ <span class='ltr-inline'>NVRAM</span>." },
+      { id: "tf-40", type: "tf", num: 40, q: "Setup mode can be started manually from privileged EXEC mode with the command <code>setup</code>.", options: ["True", "False"], answer: 0, exp: "صح! أمر <span class='ltr-inline'><code>setup</code></span> بيبدأ الـ <span class='ltr-inline'>Setup mode</span>." },
+      { id: "tf-41", type: "tf", num: 41, q: "User EXEC mode has a prompt ending in <code>#</code> and allows full configuration changes.", options: ["True", "False"], answer: 1, exp: "غلط! <span class='ltr-inline'>User EXEC mode</span> بينتهي بـ <span class='ltr-inline'><code>&gt;</code></span> وما يسمحش بأي تعديل." },
+      { id: "tf-42", type: "tf", num: 42, q: "<code>running-config</code> holds the active configuration in RAM, while <code>startup-config</code> loads on restart.", options: ["True", "False"], answer: 0, exp: "صح! ده الفرق الأساسي بين الملفين." },
+      { id: "tf-43", type: "tf", num: 43, q: "<code>service password-encryption</code> converts passwords in the config into type 7 format.", options: ["True", "False"], answer: 0, exp: "صح! بيشفر الباسوردات لصيغة <span class='ltr-inline'>type 7</span>." },
+      { id: "tf-44", type: "tf", num: 44, q: "<code>enable secret</code> is always stored in plain text inside the configuration file.", options: ["True", "False"], answer: 1, exp: "غلط! دايماً بيتخزن مشفر بتقنية <span class='ltr-inline'>MD5 (type 5)</span>." },
+
+      // ===================== FILL IN THE BLANK / DEFINE 1-44 =====================
+      {
+        id: "fib-1", type: "fib", num: 1, multiline: false,
+        q: "The half of a MAC address that identifies the company that manufactured the network card is called the ________, and it is ________ bytes long.",
+        modelAnswer: "Organizationally Unique Identifier (OUI); 3 bytes (24 bits).",
+        requiredGroups: [["oui", "organizationally unique identifier"], ["3", "three", "24 bit", "24-bit"]],
+        exp: "أول نصف من الـ <span class='ltr-inline'>MAC address</span> اسمه <span class='ltr-inline'>OUI</span> وطوله <span class='ltr-inline'>3 bytes (24 bits)</span>."
+      },
+      {
+        id: "fib-2", type: "fib", num: 2, multiline: false,
+        q: "A MAC address is ________ bits long, which is ________ bytes, and it is written as ________ hexadecimal characters.",
+        modelAnswer: "48 bits; 6 bytes (6 octets); 12 hexadecimal characters.",
+        requiredGroups: [["48"], ["6", "six"], ["12", "twelve"]],
+        exp: "الـ <span class='ltr-inline'>MAC address</span> طوله <span class='ltr-inline'>48 bits = 6 bytes</span> وبيتكتب في <span class='ltr-inline'>12</span> خانة <span class='ltr-inline'>Hexadecimal</span>."
+      },
+      {
+        id: "fib-3", type: "fib", num: 3, multiline: false,
+        q: "The cache in which a device keeps the MAC addresses it has learned, viewable with the command <code>arp -a</code>, is called the ________.",
+        modelAnswer: "ARP table (ARP cache).",
+        requiredGroups: [["arp table", "arp cache"]],
+        exp: "الجهاز بيحتفظ بعناوين <span class='ltr-inline'>MAC</span> المتعلّمة في الـ <span class='ltr-inline'>ARP table (ARP cache)</span>."
+      },
+      {
+        id: "fib-4", type: "fib", num: 4, multiline: false,
+        q: "The area of a network in which a broadcast sent by one device is received by every other device is called a ________.",
+        modelAnswer: "Broadcast domain.",
+        requiredGroups: [["broadcast domain"]],
+        exp: "المنطقة اللي بتستقبل نفس الـ <span class='ltr-inline'>Broadcast</span> اسمها <span class='ltr-inline'>Broadcast domain</span>."
+      },
+      {
+        id: "fib-5", type: "fib", num: 5, multiline: false,
+        q: "When a switch receives a frame for a destination address that is not in its table, it copies the frame out of every other port. This behaviour is called ________.",
+        modelAnswer: "Flooding.",
+        requiredGroups: [["flooding", "flood"]],
+        exp: "نسخ الفريم لكل البورتات التانية لما الوجهة مش معروفة اسمه <span class='ltr-inline'>Flooding</span>."
+      },
+      {
+        id: "fib-6", type: "fib", num: 6, multiline: false,
+        q: "The switching mode that keeps the whole incoming frame, checks it with a CRC, and only then forwards it is called ________.",
+        modelAnswer: "Store-and-forward.",
+        requiredGroups: [["store-and-forward", "store and forward"]],
+        exp: "وضع <span class='ltr-inline'>Store-and-forward</span> بيفحص الفريم كله بـ <span class='ltr-inline'>CRC</span> قبل تمريره."
+      },
+      {
+        id: "fib-7", type: "fib", num: 7, multiline: false,
+        q: "The period after which a MAC address is removed from the switch table because no traffic has been exchanged with it is called ________, and its default value is ________ seconds.",
+        modelAnswer: "Aging time; 300 seconds.",
+        requiredGroups: [["aging time", "aging"], ["300"]],
+        exp: "الفترة اسمها <span class='ltr-inline'>Aging time</span> والافتراضي بتاعها <span class='ltr-inline'>300</span> ثانية."
+      },
+      {
+        id: "fib-8", type: "fib", num: 8, multiline: true,
+        q: "The command used on a switch to display its MAC address table is ________, and the command that deletes all dynamically learned entries is ________.",
+        modelAnswer: "show mac address-table; clear mac address-table dynamic.",
+        requiredGroups: [["show mac address-table", "show mac-address-table"], ["clear mac address-table dynamic", "clear mac-address-table dynamic"]],
+        exp: "للعرض نستخدم <span class='ltr-inline'><code>show mac address-table</code></span> وللمسح <span class='ltr-inline'><code>clear mac address-table dynamic</code></span>."
+      },
+      {
+        id: "fib-9", type: "fib", num: 9, multiline: false,
+        q: "The network utility that tests reachability of a device uses two ICMP message types: ________, sent to ask whether the destination is reachable, and ________, sent back in answer.",
+        modelAnswer: "ICMP Echo Request; ICMP Echo Reply.",
+        requiredGroups: [["echo request"], ["echo reply"]],
+        exp: "أداة <span class='ltr-inline'><code>ping</code></span> بتبعت <span class='ltr-inline'>ICMP Echo Request</span> وبتستقبل <span class='ltr-inline'>ICMP Echo Reply</span>."
+      },
+      {
+        id: "fib-10", type: "fib", num: 10, multiline: false,
+        q: "Devices such as ________ and ________ do not separate collision domains; instead they combine all connected devices into one single collision domain.",
+        modelAnswer: "Hubs and repeaters.",
+        requiredGroups: [["hub", "hubs"], ["repeater", "repeaters"]],
+        exp: "الـ <span class='ltr-inline'>Hubs</span> والـ <span class='ltr-inline'>Repeaters</span> ما بيفصلوش الـ <span class='ltr-inline'>Collision domains</span>."
+      },
+      {
+        id: "fib-11", type: "fib", num: 11, multiline: false,
+        q: "A station that listens before sending, sends a jamming signal when a collision happens, then waits a random period before trying again is using the access method called ________.",
+        modelAnswer: "CSMA/CD (Carrier Sense Multiple Access with Collision Detection).",
+        requiredGroups: [["csma/cd", "csma cd", "collision detection"]],
+        exp: "الطريقة اسمها <span class='ltr-inline'>CSMA/CD</span> (اختصار <span class='ltr-inline'>Carrier Sense Multiple Access with Collision Detection</span>)."
+      },
+      {
+        id: "fib-12", type: "fib", num: 12, multiline: false,
+        q: "An IPv4 address is divided into four sections called ________, and each one of them holds ________ bits, so the whole address is 32 bits.",
+        modelAnswer: "Octets; 8.",
+        requiredGroups: [["octet", "octets"], ["8", "eight"]],
+        exp: "عنوان <span class='ltr-inline'>IPv4</span> فيه 4 <span class='ltr-inline'>Octets</span>، كل واحد <span class='ltr-inline'>8 bits</span>."
+      },
+      {
+        id: "fib-13", type: "fib", num: 13, multiline: false,
+        q: "The ________ is the total count of the ones in the binary subnet mask, and it is written after a slash next to the address as a shortcut for the full mask.",
+        modelAnswer: "Prefix (prefix length).",
+        requiredGroups: [["prefix", "prefix length"]],
+        exp: "عدد الوحايد في الماسك بالباينري اسمه <span class='ltr-inline'>Prefix (prefix length)</span>."
+      },
+      {
+        id: "fib-14", type: "fib", num: 14, multiline: false,
+        q: "________ is the technique that lets devices holding private addresses reach the internet through the single public address assigned to the router.",
+        modelAnswer: "NAT (Network Address Translation).",
+        requiredGroups: [["nat", "network address translation"]],
+        exp: "تقنية <span class='ltr-inline'>NAT</span> هي اللي بترجم العناوين الخاصة لعنوان عام واحد."
+      },
+      {
+        id: "fib-15", type: "fib", num: 15, multiline: false,
+        q: "The private Class B range starts at ________ and ends at ________, and its mask is 255.255.0.0.",
+        modelAnswer: "172.16.0.0 and 172.31.255.255.",
+        requiredGroups: [["172.16.0.0"], ["172.31.255.255"]],
+        exp: "رينج <span class='ltr-inline'>Class B Private</span> من <span class='ltr-inline'>172.16.0.0</span> لـ <span class='ltr-inline'>172.31.255.255</span>."
+      },
+      {
+        id: "fib-16", type: "fib", num: 16, multiline: false,
+        q: "Dividing one large network into smaller sub-networks in order to reduce the waste of addresses inside a range is called ________.",
+        modelAnswer: "Subnetting.",
+        requiredGroups: [["subnetting"]],
+        exp: "تقسيم الشبكة الكبيرة لشبكات أصغر اسمه <span class='ltr-inline'>Subnetting</span>."
+      },
+      {
+        id: "fib-17", type: "fib", num: 17, multiline: false,
+        q: "A LAN can be defined more specifically as a single ________, which is the set of devices that can receive an Ethernet broadcast frame sent by any device within it.",
+        modelAnswer: "Broadcast domain.",
+        requiredGroups: [["broadcast domain"]],
+        exp: "الـ <span class='ltr-inline'>LAN</span> الواحدة هي <span class='ltr-inline'>Broadcast domain</span> واحد."
+      },
+      {
+        id: "fib-18", type: "fib", num: 18, multiline: false,
+        q: "A switchport that belongs to and carries the traffic of a single VLAN, and usually connects to end hosts such as PCs, is called a(n) ________ port.",
+        modelAnswer: "Access port.",
+        requiredGroups: [["access"]],
+        exp: "البورت المخصص لـ <span class='ltr-inline'>VLAN</span> واحدة وتوصيل الأجهزة اسمه <span class='ltr-inline'>Access port</span>."
+      },
+      {
+        id: "fib-19", type: "fib", num: 19, multiline: false,
+        q: "A switchport that carries the traffic of multiple VLANs at a time using IEEE 802.1Q tagging, and usually connects switch-to-switch or switch-to-router, is called a(n) ________ port.",
+        modelAnswer: "Trunk port.",
+        requiredGroups: [["trunk"]],
+        exp: "البورت اللي بيشيل أكتر من <span class='ltr-inline'>VLAN</span> اسمه <span class='ltr-inline'>Trunk port</span>."
+      },
+      {
+        id: "fib-20", type: "fib", num: 20, multiline: false,
+        q: "________ assigns a unique, user-defined VLAN ID to each frame so that switches can track which VLAN the frame belongs to across the network.",
+        modelAnswer: "Frame tagging.",
+        requiredGroups: [["frame tagging", "tagging"]],
+        exp: "عملية تمييز كل فريم برقم <span class='ltr-inline'>VLAN ID</span> اسمها <span class='ltr-inline'>Frame tagging</span>."
+      },
+      {
+        id: "fib-21", type: "fib", num: 21, multiline: false,
+        q: "The 802.1Q tag is inserted between the ________ and ________ fields of the Ethernet frame, and it is ________ bytes long.",
+        modelAnswer: "Source and Type/Length; 4 bytes (32 bits).",
+        requiredGroups: [["source"], ["type", "length"], ["4", "four", "32 bit"]],
+        exp: "الـ <span class='ltr-inline'>802.1Q tag</span> طوله <span class='ltr-inline'>4 bytes</span> ومكانه بين <span class='ltr-inline'>Source MAC</span> و <span class='ltr-inline'>Type/Length</span>."
+      },
+      {
+        id: "fib-22", type: "fib", num: 22, multiline: false,
+        q: "The ________ is the VLAN whose frames cross a trunk without an 802.1Q tag, and an untagged frame arriving on a trunk port is assumed to belong to it.",
+        modelAnswer: "Native VLAN.",
+        requiredGroups: [["native vlan", "native"]],
+        exp: "الـ <span class='ltr-inline'>Native VLAN</span> هي اللي فريماتها بتعدي الـ <span class='ltr-inline'>Trunk</span> بدون <span class='ltr-inline'>Tag</span>."
+      },
+      {
+        id: "fib-23", type: "fib", num: 23, multiline: false,
+        q: "The ________ is the gateway or passage between different networks; to leave one network and reach another, traffic must pass through it.",
+        modelAnswer: "Default gateway.",
+        requiredGroups: [["default gateway"]],
+        exp: "مخرج الشبكة المحلية للشبكات التانية هو الـ <span class='ltr-inline'>Default gateway</span>."
+      },
+      {
+        id: "fib-24", type: "fib", num: 24, multiline: false,
+        q: "The command that controls which VLANs are permitted to pass through a trunk link is ________.",
+        modelAnswer: "switchport trunk allowed vlan.",
+        requiredGroups: [["switchport trunk allowed vlan"]],
+        exp: "الأمر هو <span class='ltr-inline'><code>switchport trunk allowed vlan</code></span>."
+      },
+      {
+        id: "fib-25", type: "fib", num: 25, multiline: false,
+        q: "To make a switchport a trunk you enter the command ________ in interface configuration mode.",
+        modelAnswer: "switchport mode trunk.",
+        requiredGroups: [["switchport mode trunk"]],
+        exp: "الأمر هو <span class='ltr-inline'><code>switchport mode trunk</code></span>."
+      },
+      {
+        id: "fib-26", type: "fib", num: 26, multiline: false,
+        q: "On a router sub-interface, the command that makes the sub-interface accept and send frames tagged with a particular VLAN is ________.",
+        modelAnswer: "encapsulation dot1Q followed by the VLAN ID, for example encapsulation dot1Q 10.",
+        requiredGroups: [["encapsulation dot1q"]],
+        exp: "الأمر هو <span class='ltr-inline'><code>encapsulation dot1Q &lt;vlan-id&gt;</code></span>."
+      },
+      {
+        id: "fib-27", type: "fib", num: 27, multiline: true,
+        q: "A routing table line reads: network <code>172.16.2.0</code>, mask <code>/24</code>, <code>172.16.4.2 (R2)</code>, <code>Gig0/1</code>. Name the last two entries of the line and say what each one is.",
+        modelAnswer: "172.16.4.2 is the next hop, the next router on the way; Gig0/1 is the exit interface, the interface the packet leaves from.",
+        requiredGroups: [["next hop", "next-hop"], ["exit interface", "outgoing interface"]],
+        exp: "<span class='ltr-inline'>172.16.4.2</span> هو الـ <span class='ltr-inline'>Next hop</span> و <span class='ltr-inline'>Gig0/1</span> هو الـ <span class='ltr-inline'>Exit interface</span>."
+      },
+      {
+        id: "fib-28", type: "fib", num: 28, multiline: true,
+        q: "A static route names a network by its first address. Give the name of that address, and say what is true of every host bit in it.",
+        modelAnswer: "The network ID: the first address of the network, where every host bit is 0.",
+        requiredGroups: [["network id", "network address"], ["0", "zero"]],
+        exp: "أول عنوان هو <span class='ltr-inline'>Network ID</span> وكل بتات الـ <span class='ltr-inline'>Host</span> فيه أصفار (<span class='ltr-inline'>0</span>)."
+      },
+      {
+        id: "fib-29", type: "fib", num: 29, multiline: true,
+        q: "One routing table shows a line marked <code>C</code> and another line marked <code>L</code> for the same interface. Write out what each letter stands for and what each route covers.",
+        modelAnswer: "C is the connected route, the network that sits on that interface; L is the local route, the router's own interface address with a /32 mask.",
+        requiredGroups: [["connected"], ["local"], ["32"]],
+        exp: "<span class='ltr-inline'>C</span> يعني <span class='ltr-inline'>Connected</span> (الشبكة المتصلة)، و <span class='ltr-inline'>L</span> يعني <span class='ltr-inline'>Local</span> (عنوان IP البورت نفسه بـ <span class='ltr-inline'>/32</span>)."
+      },
+      {
+        id: "fib-30", type: "fib", num: 30, multiline: false,
+        q: "A network is not directly connected to any of the router's interfaces, so the router cannot learn it by itself. What is such a network called, and which letter marks the route that a person types for it?",
+        modelAnswer: "A remote network; the route typed for it is a static route, marked with the letter S.",
+        requiredGroups: [["remote"], ["s"]],
+        exp: "اسمها <span class='ltr-inline'>Remote network</span> والمسار اليدوي (<span class='ltr-inline'>Static</span>) بياخد حرف <span class='ltr-inline'><code>S</code></span>."
+      },
+      {
+        id: "fib-31", type: "fib", num: 31, multiline: false,
+        q: "A default route is written as one address and mask pair, and it appears in the table with a code. Give both.",
+        modelAnswer: "0.0.0.0/0, shown with the code S* (static, route of last resort).",
+        requiredGroups: [["0.0.0.0/0", "0.0.0.0"], ["s*"]],
+        exp: "المسار الافتراضي بيتكتب <span class='ltr-inline'><code>0.0.0.0/0</code></span> وبيظهر بكود <span class='ltr-inline'><code>S*</code></span>."
+      },
+      {
+        id: "fib-32", type: "fib", num: 32, multiline: false,
+        q: "A static route line shows the value <code>[1/0]</code>. Name the two values and say which one is which.",
+        modelAnswer: "1 is the administrative distance; 0 is the metric.",
+        requiredGroups: [["administrative distance", "ad"], ["metric"]],
+        exp: "الأول <span class='ltr-inline'>1</span> هو <span class='ltr-inline'>Administrative Distance</span> والتاني <span class='ltr-inline'>0</span> هو <span class='ltr-inline'>Metric</span>."
+      },
+      {
+        id: "fib-33", type: "fib", num: 33, multiline: true,
+        q: "When two routes to the same destination are compared, one value gives the cost of a path inside a single routing protocol. Name that value, and say whether a lower or a higher one is the better path.",
+        modelAnswer: "The metric; a lower metric is the better path.",
+        requiredGroups: [["metric"], ["lower", "low", "small"]],
+        exp: "القيمة اسمها <span class='ltr-inline'>Metric</span> والأقل (<span class='ltr-inline'>Lower</span>) هو الأفضل."
+      },
+      {
+        id: "fib-34", type: "fib", num: 34, multiline: true,
+        q: "When more than one route matches a destination address, the router compares three values in a fixed order. Name the three in that order, and say what happens once one of them produces a winner.",
+        modelAnswer: "Longest prefix match, then lowest administrative distance, then lowest metric; the router stops at the first check that produces a winner.",
+        requiredGroups: [["longest prefix", "prefix"], ["administrative distance", "ad"], ["metric"]],
+        exp: "الترتيب: <span class='ltr-inline'>Longest prefix match</span> ← <span class='ltr-inline'>Lowest AD</span> ← <span class='ltr-inline'>Lowest metric</span>، والراوتر بيتوقف عند أول فائز."
+      },
+      {
+        id: "fib-35", type: "fib", num: 35, multiline: false,
+        q: "The core operating system that runs Cisco routers and Catalyst switches, and that provides routing, switching, internetworking and telecommunications features, is called ________.",
+        modelAnswer: "Cisco IOS (Cisco Internetwork Operating System).",
+        requiredGroups: [["ios", "internetwork operating system"]],
+        exp: "نظام التشغيل هو <span class='ltr-inline'>Cisco IOS</span>."
+      },
+      {
+        id: "fib-36", type: "fib", num: 36, multiline: false,
+        q: "Accessing and configuring a device through a separate management connection that does not depend on the normal network connection is called ________ management.",
+        modelAnswer: "Out-of-band management.",
+        requiredGroups: [["out-of-band", "out of band"]],
+        exp: "الإدارة عبر وصلة منفصلة اسمها <span class='ltr-inline'>Out-of-band management</span>."
+      },
+      {
+        id: "fib-37", type: "fib", num: 37, multiline: false,
+        q: "A cable with eight wires whose connections are reversed from one end to the other, used to join a computer serial interface to the console port, is a ________.",
+        modelAnswer: "Rollover (rolled) cable.",
+        requiredGroups: [["rollover", "rolled"]],
+        exp: "الكابل اسمه <span class='ltr-inline'>Rollover (rolled) cable</span>."
+      },
+      {
+        id: "fib-38", type: "fib", num: 38, multiline: false,
+        q: "The hardware check that a switch runs when it is powered on, before the IOS is loaded, is the ________.",
+        modelAnswer: "POST (Power-On Self-Test).",
+        requiredGroups: [["post", "power-on self-test", "power on self test"]],
+        exp: "الفحص اسمه <span class='ltr-inline'>POST (Power-On Self-Test)</span>."
+      },
+      {
+        id: "fib-39", type: "fib", num: 39, multiline: false,
+        q: "The memory that stores the Cisco IOS image is ________, and the memory that stores the startup configuration is ________.",
+        modelAnswer: "Flash memory (the IOS image); NVRAM (the startup configuration).",
+        requiredGroups: [["flash"], ["nvram"]],
+        exp: "الـ <span class='ltr-inline'>IOS</span> في الـ <span class='ltr-inline'>Flash</span>، والـ <span class='ltr-inline'>startup-config</span> في الـ <span class='ltr-inline'>NVRAM</span>."
+      },
+      {
+        id: "fib-40", type: "fib", num: 40, multiline: false,
+        q: "The interactive step-by-step configuration dialog that starts when no valid startup configuration is found is called ________, and it can also be started from privileged EXEC mode with the command ________.",
+        modelAnswer: "Setup mode; setup.",
+        requiredGroups: [["setup"]],
+        exp: "اسمه <span class='ltr-inline'>Setup mode</span> وبيبدأ بأمر <span class='ltr-inline'><code>setup</code></span>."
+      },
+      {
+        id: "fib-41", type: "fib", num: 41, multiline: false,
+        q: "The mode whose prompt ends in <code>&gt;</code> and which lets the user look at some things but change nothing in the configuration is called ________.",
+        modelAnswer: "User EXEC mode (user mode).",
+        requiredGroups: [["user exec", "user mode"]],
+        exp: "اسمه <span class='ltr-inline'>User EXEC mode</span> (أو <span class='ltr-inline'>User mode</span>)."
+      },
+      {
+        id: "fib-42", type: "fib", num: 42, multiline: false,
+        q: "The configuration file that holds the current, active configuration in RAM is the ________, and the file that is loaded when the device restarts is the ________.",
+        modelAnswer: "running-config; startup-config.",
+        requiredGroups: [["running-config", "running config"], ["startup-config", "startup config"]],
+        exp: "في الـ <span class='ltr-inline'>RAM</span> اسمه <span class='ltr-inline'><code>running-config</code></span>، وعند الريستارت بيتحمل <span class='ltr-inline'><code>startup-config</code></span>."
+      },
+      {
+        id: "fib-43", type: "fib", num: 43, multiline: false,
+        q: "The command that protects the passwords in the configuration by converting the enable password into type 7 form is ________.",
+        modelAnswer: "service password-encryption.",
+        requiredGroups: [["service password-encryption"]],
+        exp: "الأمر هو <span class='ltr-inline'><code>service password-encryption</code></span>."
+      },
+      {
+        id: "fib-44", type: "fib", num: 44, multiline: true,
+        q: "Define the term <code>enable secret</code>.",
+        modelAnswer: "A more secure enable password for privileged EXEC mode, always stored encrypted with MD5 (type 5).",
+        requiredGroups: [["md5", "type 5", "encrypted"], ["privileged", "enable", "secure", "password"]],
+        exp: "هو باسورد أقوى لدخول الـ <span class='ltr-inline'>Privileged EXEC mode</span> وبيتحفظ دايماً مشفّر بـ <span class='ltr-inline'>MD5 (type 5)</span>."
+      }
+    ];
+
+    const CHAPTERS = [
+      { id: "ch4", label: "Ch 4: Ethernet Networks" },
+      { id: "ch5", label: "Ch 5: IP & Subnetting" },
+      { id: "ch6", label: "Ch 6: Routing" },
+      { id: "ch7", label: "Ch 7: VLANs" },
+      { id: "ios", label: "Cisco IOS & Config" }
+    ];
+
+    function getChapterId(num) {
+      if (num >= 1 && num <= 11) return "ch4";
+      if (num >= 12 && num <= 16) return "ch5";
+      if ((num >= 17 && num <= 22) || (num >= 24 && num <= 26)) return "ch7";
+      if (num === 23 || (num >= 27 && num <= 34)) return "ch6";
+      return "ios";
+    }
+
+    const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c.label]));
+    ALL_QUESTIONS.forEach(q => { q.chapter = getChapterId(q.num); });
+    const BASE_QUESTION_COUNT = ALL_QUESTIONS.length;
+    let extraAddedCount = 0;
+    let extraChaptersSelected = new Set(["ch4", "ch5", "ch6", "ch7"]);
+    const EXTRA_CHAPTER_LIST = [
+      { id: "ch4", label: "Ch 4: Ethernet" },
+      { id: "ch5", label: "Ch 5: IP & Subnetting" },
+      { id: "ch6", label: "Ch 6: Routing" },
+      { id: "ch7", label: "Ch 7: VLANs" }
+    ];
+
+    function buildFull1200ExtraBank() {
+      const bank = [];
+      let sid = 1;
+      const pushQ = (q) => bank.push({ ...q, id: `xbank-${sid++}`, num: 200 + sid, isExtra: true, used: false });
+      const pickMod = (arr, i) => arr[i % arr.length];
+
+      // ===================== CHAPTER 4: 100 MCQ + 100 T/F + 100 FIB =====================
+      const portsList = [4, 8, 12, 16, 24, 32, 48];
+      const macExamples = [
+        "00:1A:2B:3C:4D:5E", "A4:5E:60:11:22:33", "3C:52:82:99:AB:CD", "B8:27:EB:45:67:89",
+        "00:0C:29:AA:BB:CC", "F0:18:98:77:66:55", "D4:3D:7E:12:34:56", "00:50:56:C0:00:08",
+        "70:85:C2:FE:DC:BA", "AC:BC:32:44:55:66"
+      ];
+      const ch4Terms = [
+        { term: "Broadcast domain", def: "the area where an Ethernet broadcast frame reaches every device", wrong: ["Collision domain", "Local route", "Port channel"] },
+        { term: "Collision domain", def: "the network segment where two devices sending simultaneously can collide", wrong: ["Broadcast domain", "Native VLAN", "Routing table"] },
+        { term: "Flooding", def: "forwarding an unknown unicast frame out of every port except the incoming port", wrong: ["Filtering", "Tagging", "Aging"] },
+        { term: "Store-and-forward", def: "receiving the entire frame and verifying its CRC before forwarding", wrong: ["Cut-through", "Fragment-free", "Broadcast"] },
+        { term: "ARP Request", def: "a Layer 2 Broadcast sent to discover the MAC address for a known IP", wrong: ["ARP Reply", "ICMP Echo Reply", "Unicast frame"] },
+        { term: "ARP Reply", def: "a Layer 2 Unicast sent back with the device's own MAC address", wrong: ["ARP Request", "Flooded frame", "DHCP Offer"] },
+        { term: "CSMA/CD", def: "the wired Ethernet access method that detects collisions and sends a jam signal", wrong: ["CSMA/CA", "OSPF", "VLSM"] },
+        { term: "FFFF.FFFF.FFFF", def: "the hexadecimal Layer 2 Ethernet Broadcast destination MAC address", wrong: ["0000.0000.0000", "127.0.0.1", "255.255.255.255"] },
+        { term: "Source MAC address", def: "the frame field a switch reads to learn a device's MAC address and port", wrong: ["Destination MAC address", "Destination IP", "Frame payload"] },
+        { term: "Destination MAC address", def: "the frame field a switch uses to decide which outgoing port forwards the frame", wrong: ["Source MAC address", "Default gateway", "TTL field"] }
+      ];
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 35) {
+          const p = pickMod(portsList, i);
+          const isSwitch = i % 2 === 0;
+          const correct = isSwitch ? `${p} collision domains, 1 broadcast domain` : `1 collision domain, 1 broadcast domain`;
+          const opts = shuffleArray([
+            correct,
+            isSwitch ? `1 collision domain, 1 broadcast domain` : `${p} collision domains, 1 broadcast domain`,
+            `${p} collision domains, ${p} broadcast domains`,
+            `1 collision domain, ${p} broadcast domains`
+          ]);
+          pushQ({
+            type: "mcq", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] A ${p}-port ${isSwitch ? "Layer 2 Switch" : "Layer 1 Hub"} has ${p} PCs connected (no VLANs). How many collision and broadcast domains exist?`,
+            options: opts, answer: opts.indexOf(correct),
+            exp: isSwitch
+              ? `السويتش بيفصل كل بورت في <span class='ltr-inline'>Collision domain</span> لوحده (${p})، لكن كله <span class='ltr-inline'>Broadcast domain</span> واحد.`
+              : `الـ <span class='ltr-inline'>Hub</span> جهاز <span class='ltr-inline'>Layer 1</span> فكله <span class='ltr-inline'>1 Collision domain</span> و <span class='ltr-inline'>1 Broadcast domain</span>.`
+          });
+        } else if (i < 65) {
+          const t = pickMod(ch4Terms, i);
+          const opts = shuffleArray([t.term, ...t.wrong]);
+          pushQ({
+            type: "mcq", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] Which term best describes ${t.def}?`,
+            options: opts, answer: opts.indexOf(t.term),
+            exp: `التعريف ده يخص مصطلح <span class='ltr-inline'>${t.term}</span> في أساسيات الإيثرنت (<span class='ltr-inline'>Chapter 4</span>).`
+          });
+        } else {
+          const idle = (i % 8) * 60 + 60;
+          const expired = idle >= 300;
+          const ans = expired ? "Removed from MAC table" : "Kept in MAC table";
+          const opts = ["Removed from MAC table", "Kept in MAC table", "Converted to a static entry", "Changed to broadcast"];
+          pushQ({
+            type: "mcq", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] A dynamic MAC entry has been inactive for ${idle} seconds (default aging time = 300s). What happens to it?`,
+            options: opts, answer: opts.indexOf(ans),
+            exp: expired
+              ? `بما إن مدة الخمول (${idle} ثانية) وصلت أو عدّت <span class='ltr-inline'>300s</span>، السويتش بيمسح العنوان تلقائياً.`
+              : `بما إن ${idle} ثانية أقل من <span class='ltr-inline'>300s</span>، العنوان بيفضل محفوظ في الجدول.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 35) {
+          const p = pickMod(portsList, i);
+          const claimSwitch = i % 2 === 0;
+          const claimTrue = i % 3 !== 0;
+          const stated = claimTrue ? (claimSwitch ? p : 1) : (claimSwitch ? 1 : p);
+          pushQ({
+            type: "tf", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] A ${p}-port ${claimSwitch ? "Layer 2 Switch" : "Layer 1 Hub"} with ${p} PCs creates ${stated} collision domain(s).`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: claimSwitch
+              ? `في السويتش كل بورت = <span class='ltr-inline'>Collision domain</span> مستقل (الإجمالي ${p}).`
+              : `في الـ <span class='ltr-inline'>Hub</span> كل الأجهزة بتشترك في <span class='ltr-inline'>1 Collision domain</span>.`
+          });
+        } else if (i < 70) {
+          const mac = pickMod(macExamples, i);
+          const claimTrue = i % 2 === 0;
+          pushQ({
+            type: "tf", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] The first 3 bytes (OUI) of MAC address <code>${mac}</code> contain ${claimTrue ? "24" : "16"} bits.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `الـ <span class='ltr-inline'>OUI</span> طوله <span class='ltr-inline'>3 bytes × 8 = 24 bits</span> دايماً.`
+          });
+        } else {
+          const idle = 120 + (i % 6) * 60;
+          const claimRemoved = idle >= 300;
+          const stmtTrue = i % 2 === 0;
+          const saysRemoved = stmtTrue ? claimRemoved : !claimRemoved;
+          pushQ({
+            type: "tf", chapter: "ch4",
+            q: `[Ch4 #${i + 1}] With default aging time (300s), a MAC entry idle for ${idle}s is ${saysRemoved ? "removed" : "still kept"} in the switch table.`,
+            options: ["True", "False"], answer: stmtTrue ? 0 : 1,
+            exp: `الافتراضي هو <span class='ltr-inline'>300</span> ثانية: أقل منها يفضل، 300 أو أكتر يتمسح.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const p = pickMod(portsList, i);
+          pushQ({
+            type: "fib", chapter: "ch4", multiline: false,
+            q: `[Ch4 #${i + 1}] A ${p}-port Layer 2 Switch with ${p} connected PCs has ________ collision domains and ________ broadcast domain (no VLANs).`,
+            modelAnswer: `${p} collision domains; 1 broadcast domain.`,
+            requiredGroups: [[String(p)], ["1"]],
+            exp: `السويتش بيفصل الـ <span class='ltr-inline'>Collision domains</span> لكل بورت (${p}) لكن يفضل <span class='ltr-inline'>1 Broadcast domain</span>.`
+          });
+        } else if (i < 70) {
+          const mac = pickMod(macExamples, i);
+          const oui = mac.slice(0, 8);
+          pushQ({
+            type: "fib", chapter: "ch4", multiline: false,
+            q: `[Ch4 #${i + 1}] In the MAC address <code>${mac}</code>, write the 3-byte manufacturer OUI portion: ________.`,
+            modelAnswer: oui,
+            requiredGroups: [[oui.toLowerCase(), oui.replace(/:/g, "").toLowerCase()]],
+            exp: `أول 3 بايت (6 خانات <span class='ltr-inline'>Hex</span>) هما الـ <span class='ltr-inline'>OUI</span>: <span class='ltr-inline'>${oui}</span>.`
+          });
+        } else {
+          const t = pickMod(ch4Terms, i);
+          const kw = t.term.toLowerCase().split(" ")[0];
+          pushQ({
+            type: "fib", chapter: "ch4", multiline: false,
+            q: `[Ch4 #${i + 1}] The Ethernet term defined as "${t.def}" is ________.`,
+            modelAnswer: t.term,
+            requiredGroups: [[t.term.toLowerCase(), kw]],
+            exp: `المصطلح الصحيح هو <span class='ltr-inline'>${t.term}</span>.`
+          });
+        }
+      }
+
+      // ===================== CHAPTER 5: 100 MCQ + 100 T/F + 100 FIB =====================
+      const pfxData = [
+        { p: 24, mask: "255.255.255.0", hosts: 254, block: 256 },
+        { p: 25, mask: "255.255.255.128", hosts: 126, block: 128 },
+        { p: 26, mask: "255.255.255.192", hosts: 62, block: 64 },
+        { p: 27, mask: "255.255.255.224", hosts: 30, block: 32 },
+        { p: 28, mask: "255.255.255.240", hosts: 14, block: 16 },
+        { p: 29, mask: "255.255.255.248", hosts: 6, block: 8 },
+        { p: 30, mask: "255.255.255.252", hosts: 2, block: 4 }
+      ];
+      const classOf = (o) => o <= 127 ? "A" : o <= 191 ? "B" : o <= 223 ? "C" : o <= 239 ? "D" : "E";
+      const privExamples = [
+        { ip: "10.12.45.8", priv: true }, { ip: "10.200.1.99", priv: true },
+        { ip: "172.16.5.10", priv: true }, { ip: "172.24.100.1", priv: true },
+        { ip: "172.31.254.2", priv: true }, { ip: "192.168.10.5", priv: true },
+        { ip: "192.168.250.77", priv: true }, { ip: "8.8.8.8", priv: false },
+        { ip: "172.32.1.10", priv: false }, { ip: "192.169.1.5", priv: false }
+      ];
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const pd = pickMod(pfxData, i);
+          const o3 = 1 + (i * 3) % 240;
+          const wrong = pfxData.filter(x => x.hosts !== pd.hosts).map(x => `${x.hosts} usable hosts`).slice(0, 3);
+          const opts = shuffleArray([`${pd.hosts} usable hosts`, ...wrong]);
+          pushQ({
+            type: "mcq", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] How many usable hosts fit in subnet <code>192.168.${o3}.0/${pd.p}</code>?`,
+            options: opts, answer: opts.indexOf(`${pd.hosts} usable hosts`),
+            exp: `بما إن <span class='ltr-inline'>h = 32 - ${pd.p} = ${32 - pd.p}</span>، يبقى <span class='ltr-inline'>2^${32 - pd.p} - 2 = ${pd.hosts}</span> جهاز.`
+          });
+        } else if (i < 70) {
+          const o1 = 10 + (i * 7) % 238;
+          const cls = classOf(o1);
+          const opts = ["Class A", "Class B", "Class C", "Class D / E"];
+          const correct = (cls === "D" || cls === "E") ? "Class D / E" : `Class ${cls}`;
+          pushQ({
+            type: "mcq", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] Which IPv4 class does the address <code>${o1}.20.30.40</code> belong to?`,
+            options: opts, answer: opts.indexOf(correct),
+            exp: `أول أوكتت هو <span class='ltr-inline'>${o1}</span>، وده بيقع في نطاق <span class='ltr-inline'>${correct}</span>.`
+          });
+        } else {
+          const pd = pickMod(pfxData, i);
+          const wrong = pfxData.filter(x => x.mask !== pd.mask).map(x => x.mask).slice(0, 3);
+          const opts = shuffleArray([pd.mask, ...wrong]);
+          pushQ({
+            type: "mcq", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] What is the dotted-decimal subnet mask for prefix <code>/${pd.p}</code>?`,
+            options: opts, answer: opts.indexOf(pd.mask),
+            exp: `الـ <span class='ltr-inline'>Prefix /${pd.p}</span> بيعادل الماسك <span class='ltr-inline'>${pd.mask}</span> (البلوك = ${pd.block}).`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const pd = pickMod(pfxData, i);
+          const claimTrue = i % 2 === 0;
+          const stated = claimTrue ? pd.hosts : pd.hosts + 2;
+          pushQ({
+            type: "tf", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] A <code>/${pd.p}</code> subnet provides ${stated} usable host IP addresses.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `عدد الأجهزة المتاحة لـ <span class='ltr-inline'>/${pd.p}</span> هو <span class='ltr-inline'>${pd.hosts}</span>.`
+          });
+        } else if (i < 70) {
+          const ex = pickMod(privExamples, i);
+          const claimTrue = i % 2 === 0;
+          const saysPriv = claimTrue ? ex.priv : !ex.priv;
+          pushQ({
+            type: "tf", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] The IPv4 address <code>${ex.ip}</code> is a ${saysPriv ? "Private" : "Public"} IP address.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `العنوان <span class='ltr-inline'>${ex.ip}</span> فعلياً <span class='ltr-inline'>${ex.priv ? "Private" : "Public"}</span>.`
+          });
+        } else {
+          const num = 128 + (i % 100);
+          const bin = num.toString(2).padStart(8, "0");
+          const claimTrue = i % 2 === 0;
+          const shown = claimTrue ? bin : bin.slice(0, 7) + (bin[7] === "0" ? "1" : "0");
+          pushQ({
+            type: "tf", chapter: "ch5",
+            q: `[Ch5 #${i + 1}] In 8-bit binary, the decimal number <code>${num}</code> equals <code>${shown}</code>.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `تحويل <span class='ltr-inline'>${num}</span> إلى باينري 8 بت هو <span class='ltr-inline'><code>${bin}</code></span>.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const pd = pickMod(pfxData, i);
+          const o3 = 2 + (i * 5) % 240;
+          pushQ({
+            type: "fib", chapter: "ch5", multiline: false,
+            q: `[Ch5 #${i + 1}] Subnet <code>10.0.${o3}.0/${pd.p}</code> has ________ usable host IP addresses.`,
+            modelAnswer: `${pd.hosts}`,
+            requiredGroups: [[String(pd.hosts)]],
+            exp: `<span class='ltr-inline'>2^${32 - pd.p} - 2 = ${pd.hosts}</span> جهاز.`
+          });
+        } else if (i < 70) {
+          const num = 130 + (i % 120);
+          const bin = num.toString(2).padStart(8, "0");
+          pushQ({
+            type: "fib", chapter: "ch5", multiline: false,
+            q: `[Ch5 #${i + 1}] Convert decimal <code>${num}</code> to 8-bit binary: ________.`,
+            modelAnswer: bin,
+            requiredGroups: [[bin]],
+            exp: `قيمة <span class='ltr-inline'>${num}</span> بالباينري هي <span class='ltr-inline'><code>${bin}</code></span>.`
+          });
+        } else {
+          const pd = pickMod(pfxData, i);
+          pushQ({
+            type: "fib", chapter: "ch5", multiline: false,
+            q: `[Ch5 #${i + 1}] The dotted-decimal mask for <code>/${pd.p}</code> is ________.`,
+            modelAnswer: pd.mask,
+            requiredGroups: [[pd.mask]],
+            exp: `<span class='ltr-inline'>/${pd.p}</span> = <span class='ltr-inline'>${pd.mask}</span>.`
+          });
+        }
+      }
+
+      // ===================== CHAPTER 6: 100 MCQ + 100 T/F + 100 FIB =====================
+      const routeCodes = [
+        { code: "C", name: "Directly Connected", wrong: ["Local /32", "Static Route", "OSPF"] },
+        { code: "L", name: "Local Route (/32)", wrong: ["Directly Connected", "Default Route", "RIP"] },
+        { code: "S", name: "Static Route", wrong: ["Connected Route", "OSPF", "Local Route"] },
+        { code: "S*", name: "Static Default Route (0.0.0.0/0)", wrong: ["Local Route", "EIGRP", "Host Route"] },
+        { code: "O", name: "OSPF Dynamic Route", wrong: ["Static Route", "Connected Route", "Local Route"] }
+      ];
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const hops = 1 + (i % 12);
+          const ttl = 128 - hops;
+          const opts = shuffleArray([`${hops} router(s)`, `${hops + 1} router(s)`, `${hops + 2} router(s)`, `${hops + 3} router(s)`]);
+          pushQ({
+            type: "mcq", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] A Windows <code>ping</code> reply reports <code>TTL=${ttl}</code> (starts at 128). How many routers did the packet cross?`,
+            options: opts, answer: opts.indexOf(`${hops} router(s)`),
+            exp: `على ويندوز الـ <span class='ltr-inline'>TTL</span> بيبدأ بـ 128 وبينقص 1 لكل راوتر: <span class='ltr-inline'>128 - ${ttl} = ${hops}</span> راوتر.`
+          });
+        } else if (i < 75) {
+          const pSmall = 16 + (i % 4) * 2;
+          const pMid = 24;
+          const pBig = 26 + (i % 5);
+          const o3 = 1 + (i % 50);
+          const opts = shuffleArray([`/${pBig}`, `/${pMid}`, `/${pSmall}`, "/0"]);
+          pushQ({
+            type: "mcq", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] Three routes match <code>192.168.${o3}.1</code>: <code>/${pSmall}</code>, <code>/${pMid}</code>, and <code>/${pBig}</code>. Which prefix wins?`,
+            options: opts, answer: opts.indexOf(`/${pBig}`),
+            exp: `قاعدة <span class='ltr-inline'>Longest Prefix Match</span> تختار دايماً الأطول (<span class='ltr-inline'>/${pBig}</span>).`
+          });
+        } else {
+          const rc = pickMod(routeCodes, i);
+          const opts = shuffleArray([rc.name, ...rc.wrong]);
+          pushQ({
+            type: "mcq", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] In <code>show ip route</code>, what does the code <code>${rc.code}</code> stand for?`,
+            options: opts, answer: opts.indexOf(rc.name),
+            exp: `الكود <span class='ltr-inline'><code>${rc.code}</code></span> معناه <span class='ltr-inline'>${rc.name}</span>.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const hops = 1 + (i % 10);
+          const ttl = 128 - hops;
+          const claimTrue = i % 2 === 0;
+          const stated = claimTrue ? hops : hops + 2;
+          pushQ({
+            type: "tf", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] A Windows ping showing <code>TTL=${ttl}</code> means the packet crossed ${stated} router(s).`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `الحساب: <span class='ltr-inline'>128 - ${ttl} = ${hops}</span> راوتر.`
+          });
+        } else if (i < 70) {
+          const adA = 1 + (i % 5);
+          const adB = adA + 4;
+          const claimTrue = i % 2 === 0;
+          const winner = claimTrue ? adA : adB;
+          pushQ({
+            type: "tf", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] For the same prefix length, a route with AD=${winner} is preferred over a route with AD=${winner === adA ? adB : adA}.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `قيمة <span class='ltr-inline'>AD</span> الأقل هي الأكثر ثقة (${adA} تفوز على ${adB}).`
+          });
+        } else {
+          const rc = pickMod(routeCodes, i);
+          const claimTrue = i % 2 === 0;
+          const shownName = claimTrue ? rc.name : rc.wrong[0];
+          pushQ({
+            type: "tf", chapter: "ch6",
+            q: `[Ch6 #${i + 1}] In a Cisco routing table, code <code>${rc.code}</code> represents "${shownName}".`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `الصحيح إن الكود <span class='ltr-inline'><code>${rc.code}</code></span> معناه <span class='ltr-inline'>${rc.name}</span>.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const hops = 1 + (i % 14);
+          const ttl = 128 - hops;
+          pushQ({
+            type: "fib", chapter: "ch6", multiline: false,
+            q: `[Ch6 #${i + 1}] A Windows ping returns <code>TTL=${ttl}</code> (initial TTL = 128). Number of routers traversed = ________.`,
+            modelAnswer: String(hops),
+            requiredGroups: [[String(hops)]],
+            exp: `<span class='ltr-inline'>128 - ${ttl} = ${hops}</span> راوتر.`
+          });
+        } else if (i < 75) {
+          const pBig = 25 + (i % 6);
+          pushQ({
+            type: "fib", chapter: "ch6", multiline: false,
+            q: `[Ch6 #${i + 1}] Between matching prefixes <code>/16</code>, <code>/24</code>, and <code>/${pBig}</code>, the router selects <code>/________</code>.`,
+            modelAnswer: `/${pBig}`,
+            requiredGroups: [[String(pBig)]],
+            exp: `الأطول والأكثر تحديداً (<span class='ltr-inline'>/${pBig}</span>) بيفوز دايماً.`
+          });
+        } else {
+          const rc = pickMod(routeCodes, i);
+          pushQ({
+            type: "fib", chapter: "ch6", multiline: false,
+            q: `[Ch6 #${i + 1}] In <code>show ip route</code>, the code for "${rc.name}" is ________.`,
+            modelAnswer: rc.code,
+            requiredGroups: [[rc.code.toLowerCase()]],
+            exp: `الكود الصحيح هو <span class='ltr-inline'><code>${rc.code}</code></span>.`
+          });
+        }
+      }
+
+      // ===================== CHAPTER 7: 100 MCQ + 100 T/F + 100 FIB =====================
+      const vlanRangeOf = (v) => {
+        if (v === 1 || (v >= 1002 && v <= 1005)) return "Reserved (Normal Range)";
+        if (v >= 2 && v <= 1001) return "Normal Range (1–1005)";
+        return "Extended Range (1006–4094)";
+      };
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 45) {
+          const vid = i < 20 ? (10 + i * 25) : i < 35 ? (1006 + (i - 20) * 150) : pickMod([1, 1002, 1003, 1004, 1005], i);
+          const correct = vlanRangeOf(vid);
+          const opts = ["Normal Range (1–1005)", "Extended Range (1006–4094)", "Reserved (Normal Range)", "Invalid VLAN ID"];
+          pushQ({
+            type: "mcq", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] Which VLAN range category does <code>VLAN ${vid}</code> belong to?`,
+            options: opts, answer: opts.indexOf(correct),
+            exp: `رقم <span class='ltr-inline'>VLAN ${vid}</span> يصنف ضمن <span class='ltr-inline'>${correct}</span>.`
+          });
+        } else if (i < 75) {
+          const nv = 2 + (i % 10);
+          const opts = shuffleArray([`${nv} broadcast domains`, "1 broadcast domain", `${nv * 2} broadcast domains`, "0 broadcast domains"]);
+          pushQ({
+            type: "mcq", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] A switch has ${nv} separate active VLANs configured. How many broadcast domains does it represent?`,
+            options: opts, answer: opts.indexOf(`${nv} broadcast domains`),
+            exp: `كل <span class='ltr-inline'>VLAN</span> بتنشئ <span class='ltr-inline'>Broadcast domain</span> مستقل، يعني ${nv}.`
+          });
+        } else {
+          const vid = 10 + (i % 40) * 5;
+          const opts = shuffleArray([
+            `encapsulation dot1Q ${vid}`,
+            `switchport mode trunk ${vid}`,
+            `switchport access vlan ${vid}`,
+            `ip route vlan ${vid}`
+          ]);
+          pushQ({
+            type: "mcq", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] Which router sub-interface command tags traffic for <code>VLAN ${vid}</code> in Router-on-a-Stick?`,
+            options: opts, answer: opts.indexOf(`encapsulation dot1Q ${vid}`),
+            exp: `الأمر الصحيح على الـ <span class='ltr-inline'>Sub-interface</span> هو <span class='ltr-inline'><code>encapsulation dot1Q ${vid}</code></span>.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 40) {
+          const v1 = 1 + (i % 5) * 10;
+          const claimMatch = i % 2 === 0;
+          const v2 = claimMatch ? v1 : v1 + 10;
+          pushQ({
+            type: "tf", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] Switch A uses Native <code>VLAN ${v1}</code> and Switch B uses Native <code>VLAN ${v2}</code> on a trunk. This configuration matches correctly without mismatch warnings.`,
+            options: ["True", "False"], answer: claimMatch ? 0 : 1,
+            exp: claimMatch
+              ? `صح! الطرفين متطابقين على <span class='ltr-inline'>VLAN ${v1}</span>.`
+              : `غلط! اختلاف <span class='ltr-inline'>${v1}</span> عن <span class='ltr-inline'>${v2}</span> يسبب <span class='ltr-inline'>Native VLAN Mismatch</span>.`
+          });
+        } else if (i < 75) {
+          const vid = 10 + (i * 53) % 3500;
+          const isExt = vid >= 1006;
+          const claimTrue = i % 2 === 0;
+          const saysExt = claimTrue ? isExt : !isExt;
+          pushQ({
+            type: "tf", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] <code>VLAN ${vid}</code> belongs to the ${saysExt ? "Extended" : "Normal"} VLAN range.`,
+            options: ["True", "False"], answer: claimTrue ? 0 : 1,
+            exp: `النطاق العادي <span class='ltr-inline'>1–1005</span> والموسّع <span class='ltr-inline'>1006–4094</span>.`
+          });
+        } else {
+          const isAccess = i % 2 === 0;
+          const claimTagged = i % 3 === 0;
+          const truth = (!isAccess && claimTagged) || (isAccess && !claimTagged);
+          pushQ({
+            type: "tf", chapter: "ch7",
+            q: `[Ch7 #${i + 1}] Regular frames sent on an ${isAccess ? "Access" : "Trunk"} port are ${claimTagged ? "tagged with 802.1Q" : "untagged"}.`,
+            options: ["True", "False"], answer: truth ? 0 : 1,
+            exp: `الـ <span class='ltr-inline'>Access</span> دايماً <span class='ltr-inline'>Untagged</span>، والـ <span class='ltr-inline'>Trunk</span> بيشيل الفريمات <span class='ltr-inline'>Tagged (802.1Q)</span>.`
+          });
+        }
+      }
+
+      for (let i = 0; i < 100; i++) {
+        if (i < 45) {
+          const vid = 10 + (i * 2);
+          pushQ({
+            type: "fib", chapter: "ch7", multiline: false,
+            q: `[Ch7 #${i + 1}] Write the Router-on-a-Stick sub-interface command to enable 802.1Q tagging for <code>VLAN ${vid}</code>: ________.`,
+            modelAnswer: `encapsulation dot1Q ${vid}`,
+            requiredGroups: [["encapsulation dot1q", "dot1q"], [String(vid)]],
+            exp: `الأمر: <span class='ltr-inline'><code>encapsulation dot1Q ${vid}</code></span>.`
+          });
+        } else if (i < 80) {
+          const nv = 2 + (i % 15);
+          pushQ({
+            type: "fib", chapter: "ch7", multiline: false,
+            q: `[Ch7 #${i + 1}] A single physical switch configured with ${nv} VLANs creates ________ separate broadcast domains.`,
+            modelAnswer: String(nv),
+            requiredGroups: [[String(nv)]],
+            exp: `كل <span class='ltr-inline'>VLAN</span> = <span class='ltr-inline'>Broadcast domain</span> مستقل (${nv}).`
+          });
+        } else {
+          const vid = 10 + (i % 30) * 10;
+          pushQ({
+            type: "fib", chapter: "ch7", multiline: false,
+            q: `[Ch7 #${i + 1}] On a switchport, enter the command to add <code>VLAN ${vid}</code> to an existing allowed trunk list: <code>switchport trunk allowed vlan ________</code>.`,
+            modelAnswer: `add ${vid}`,
+            requiredGroups: [["add"], [String(vid)]],
+            exp: `بنستخدم <span class='ltr-inline'><code>add ${vid}</code></span> عشان نضيفها من غير ما نمسح الباقي.`
+          });
+        }
+      }
+
+      return bank;
+    }
+
+    const EXTRA_BANK = buildFull1200ExtraBank();
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getRemainingExtraByType() {
+      const rem = { mcq: 0, tf: 0, fib: 0 };
+      EXTRA_BANK.forEach(q => {
+        if (!q.used && extraChaptersSelected.has(q.chapter)) rem[q.type] += 1;
+      });
+      return rem;
+    }
+
+    function renderExtraModalChips() {
+      const wrap = document.getElementById("extraChapterChips");
+      wrap.innerHTML = "";
+      EXTRA_CHAPTER_LIST.forEach(ch => {
+        const rem = EXTRA_BANK.filter(q => !q.used && q.chapter === ch.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-chip" + (extraChaptersSelected.has(ch.id) ? " active" : "");
+        btn.innerHTML = `<span>${ch.label}</span><span class="chip-count">(${rem})</span>`;
+        btn.addEventListener("click", () => {
+          if (extraChaptersSelected.has(ch.id)) extraChaptersSelected.delete(ch.id);
+          else extraChaptersSelected.add(ch.id);
+          syncExtraModalUI();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function syncExtraModalUI() {
+      renderExtraModalChips();
+      const rem = getRemainingExtraByType();
+      ["mcq", "tf", "fib"].forEach(type => {
+        const inp = document.getElementById(`add-${type}`);
+        const lbl = document.getElementById(`extra-avail-${type}`);
+        lbl.textContent = `${rem[type]} remaining in selected chapters`;
+        inp.max = String(rem[type]);
+        const v = parseInt(inp.value, 10);
+        if (Number.isNaN(v) || v < 0) inp.value = "0";
+        else if (v > rem[type]) inp.value = String(rem[type]);
+      });
+    }
+
+    function openExtraModal() {
+      syncExtraModalUI();
+      document.getElementById("extraModal").classList.add("open");
+    }
+
+    function updateExtraInfo() {
+      const el = document.getElementById("extraCountInfo");
+      const resetBtn = document.getElementById("btnResetExtra");
+      const remTotal = EXTRA_BANK.filter(q => !q.used).length;
+      if (el) {
+        el.innerHTML = `Bank: <strong>${ALL_QUESTIONS.length}</strong> questions (${extraAddedCount} added &middot; ${remTotal} left in extra bank)`;
+      }
+      if (resetBtn) resetBtn.disabled = extraAddedCount === 0;
+    }
+
+    function addExtraFromModal() {
+      const rem = getRemainingExtraByType();
+      const want = {
+        mcq: Math.min(rem.mcq, Math.max(0, parseInt(document.getElementById("add-mcq").value, 10) || 0)),
+        tf: Math.min(rem.tf, Math.max(0, parseInt(document.getElementById("add-tf").value, 10) || 0)),
+        fib: Math.min(rem.fib, Math.max(0, parseInt(document.getElementById("add-fib").value, 10) || 0))
+      };
+      const added = [];
+      ["mcq", "tf", "fib"].forEach(type => {
+        if (want[type] <= 0) return;
+        const pool = shuffleArray(EXTRA_BANK.filter(q => !q.used && q.type === type && extraChaptersSelected.has(q.chapter)));
+        const chosen = pool.slice(0, want[type]);
+        chosen.forEach(q => {
+          q.used = true;
+          added.push(q);
+        });
+      });
+
+      document.getElementById("extraModal").classList.remove("open");
+      if (added.length === 0) {
+        showToast("Select at least 1 chapter and question count.");
+        return;
+      }
+
+      ALL_QUESTIONS.push(...added);
+      extraAddedCount += added.length;
+
+      added.forEach(q => {
+        if (state.typeEnabled[q.type] && state.selectedChapters.has(q.chapter)) {
+          state.typeCounts[q.type] += 1;
+        }
+      });
+
+      updateExtraInfo();
+      syncBuilderUI(false);
+      showToast(`+${added.length} extra questions added! Total bank: ${ALL_QUESTIONS.length}`);
+    }
+
+    function resetExtraQuestions() {
+      if (extraAddedCount === 0) return;
+      ALL_QUESTIONS.splice(BASE_QUESTION_COUNT);
+      EXTRA_BANK.forEach(q => { q.used = false; });
+      extraAddedCount = 0;
+      updateExtraInfo();
+      syncBuilderUI(true);
+      showToast("Extra questions cleared. Back to original 132 questions.");
+    }
+
+    const state = {
+      selectedChapters: new Set(CHAPTERS.map(c => c.id)),
+      typeEnabled: { mcq: true, tf: true, fib: true },
+      typeCounts: { mcq: 44, tf: 44, fib: 44 },
+      shuffle: false,
+      activeQuestions: [],
+      answers: {},
+      submitted: false,
+      resultFilter: "all",
+      elapsedSec: 0,
+      timerId: null
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Elements
+    const startView = document.getElementById("startView");
+    const examView = document.getElementById("examView");
+    const examHeaderStats = document.getElementById("examHeaderStats");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressBar = document.getElementById("progressBar");
+    const answeredCounter = document.getElementById("answeredCounter");
+    const timerBadge = document.getElementById("timerBadge");
+    const scoreCard = document.getElementById("scoreCard");
+    const qNavGrid = document.getElementById("qNavGrid");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const submitBar = document.getElementById("submitBar");
+    const submitStatusText = document.getElementById("submitStatusText");
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmModalText = document.getElementById("confirmModalText");
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function stopTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.elapsedSec = 0;
+      timerBadge.textContent = "00:00";
+      state.timerId = setInterval(() => {
+        state.elapsedSec += 1;
+        timerBadge.textContent = formatTime(state.elapsedSec);
+      }, 1000);
+    }
+
+    function normText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[.,;:!?()\[\]"']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isAnswered(q) {
+      const ua = state.answers[q.id];
+      if (q.type === "fib") return typeof ua === "string" && ua.trim().length > 0;
+      return ua !== undefined;
+    }
+
+    function isCorrectAnswer(q) {
+      const ua = state.answers[q.id];
+      if (q.type === "fib") {
+        if (typeof ua !== "string" || !ua.trim()) return false;
+        const n = normText(ua);
+        return q.requiredGroups.every(group =>
+          group.some(kw => {
+            const k = normText(kw);
+            if (k.length === 1) {
+              return new RegExp(`\\b${k}\\b`).test(n);
+            }
+            return n.includes(k);
+          })
+        );
+      }
+      return ua === q.answer;
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionList(subset) {
+      let list = subset.slice();
+      if (state.shuffle) list = shuffleArray(list);
+      return list;
+    }
+
+    function getAvailableByType() {
+      const avail = { mcq: 0, tf: 0, fib: 0 };
+      ALL_QUESTIONS.forEach(q => {
+        if (state.selectedChapters.has(q.chapter)) avail[q.type] += 1;
+      });
+      return avail;
+    }
+
+    function renderChapterChips() {
+      const wrap = document.getElementById("chapterChips");
+      wrap.innerHTML = "";
+      CHAPTERS.forEach(ch => {
+        const count = ALL_QUESTIONS.filter(q => q.chapter === ch.id && q.type === "mcq").length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ch-chip" + (state.selectedChapters.has(ch.id) ? " active" : "");
+        btn.innerHTML = `<span>${ch.label}</span><span class="chip-count">(${count}&times;3)</span>`;
+        btn.addEventListener("click", () => {
+          if (state.selectedChapters.has(ch.id)) state.selectedChapters.delete(ch.id);
+          else state.selectedChapters.add(ch.id);
+          syncBuilderUI(false);
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function syncBuilderUI(setToMax) {
+      renderChapterChips();
+      const avail = getAvailableByType();
+      let total = 0;
+
+      ["mcq", "tf", "fib"].forEach(type => {
+        const max = avail[type];
+        const chk = document.getElementById(`chk-${type}`);
+        const row = document.getElementById(`row-${type}`);
+        const inp = document.getElementById(`cnt-${type}`);
+        const dec = document.getElementById(`dec-${type}`);
+        const inc = document.getElementById(`inc-${type}`);
+        const maxBtn = document.getElementById(`max-${type}`);
+        const availLbl = document.getElementById(`avail-${type}`);
+
+        availLbl.textContent = `(${max} available)`;
+        chk.checked = state.typeEnabled[type];
+        row.classList.toggle("enabled", state.typeEnabled[type] && max > 0);
+
+        inp.max = String(max);
+        if (setToMax) {
+          state.typeCounts[type] = max;
+        } else if (state.typeCounts[type] > max) {
+          state.typeCounts[type] = max;
+        } else if (state.typeCounts[type] < 0 || Number.isNaN(state.typeCounts[type])) {
+          state.typeCounts[type] = 0;
+        }
+
+        const active = state.typeEnabled[type] && max > 0;
+        inp.value = String(active ? state.typeCounts[type] : 0);
+        inp.disabled = !active;
+        dec.disabled = !active || state.typeCounts[type] <= 0;
+        inc.disabled = !active || state.typeCounts[type] >= max;
+        maxBtn.disabled = !active;
+
+        if (active) total += state.typeCounts[type];
+      });
+
+      const m = state.typeEnabled.mcq ? Math.min(state.typeCounts.mcq, avail.mcq) : 0;
+      const t = state.typeEnabled.tf ? Math.min(state.typeCounts.tf, avail.tf) : 0;
+      const f = state.typeEnabled.fib ? Math.min(state.typeCounts.fib, avail.fib) : 0;
+      document.getElementById("builderTotalText").textContent = `Total Exam: ${total} question${total === 1 ? "" : "s"}`;
+      document.getElementById("builderBreakdownText").textContent = `${m} MCQ · ${t} T/F · ${f} Fill`;
+      document.getElementById("btnStartExam").disabled = total === 0;
+    }
+
+    function startExam(customList) {
+      let base = [];
+      if (Array.isArray(customList) && customList.length > 0) {
+        base = buildQuestionList(customList);
+      } else {
+        const picked = [];
+        ["mcq", "tf", "fib"].forEach(type => {
+          if (!state.typeEnabled[type]) return;
+          const pool = ALL_QUESTIONS.filter(q => q.type === type && state.selectedChapters.has(q.chapter));
+          const count = Math.max(0, Math.min(state.typeCounts[type], pool.length));
+          if (count === 0) return;
+          const chosen = (state.shuffle || count < pool.length) ? shuffleArray(pool).slice(0, count) : pool.slice(0, count);
+          picked.push(...chosen);
+        });
+        base = state.shuffle ? shuffleArray(picked) : picked;
+      }
+      if (base.length === 0) return;
+      state.activeQuestions = base;
+      state.answers = {};
+      state.submitted = false;
+      state.resultFilter = "all";
+
+      startView.classList.add("hidden");
+      examView.classList.remove("hidden");
+      examHeaderStats.classList.remove("hidden");
+      progressWrap.classList.remove("hidden");
+      scoreCard.classList.add("hidden");
+      submitBar.classList.remove("hidden");
+
+      startTimer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      stopTimer();
+      examView.classList.add("hidden");
+      examHeaderStats.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      startView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateCounters() {
+      const total = state.activeQuestions.length;
+      const done = state.activeQuestions.filter(q => isAnswered(q)).length;
+      answeredCounter.textContent = `Answered: ${done} / ${total}`;
+      submitStatusText.textContent = `Answered ${done} of ${total} questions`;
+      progressBar.style.width = total > 0 ? `${Math.round((done / total) * 100)}%` : "0%";
+    }
+
+    function renderNav() {
+      qNavGrid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        btn.textContent = String(idx + 1);
+        btn.title = `${q.type.toUpperCase()} #${q.num}`;
+
+        if (state.submitted) {
+          if (isCorrectAnswer(q)) btn.classList.add("correct");
+          else if (isAnswered(q)) btn.classList.add("wrong");
+        } else if (isAnswered(q)) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          const card = document.getElementById(`card-${q.id}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        qNavGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+      let lastType = null;
+
+      state.activeQuestions.forEach((q, idx) => {
+        const ua = state.answers[q.id];
+        const isSkipped = !isAnswered(q);
+        const isCorrect = !isSkipped && isCorrectAnswer(q);
+
+        if (state.submitted && state.resultFilter !== "all") {
+          if (state.resultFilter === "correct" && !isCorrect) return;
+          if (state.resultFilter === "wrong" && (isCorrect || isSkipped)) return;
+          if (state.resultFilter === "skip" && !isSkipped) return;
+        }
+
+        if (!state.shuffle && q.type !== lastType && state.resultFilter === "all") {
+          lastType = q.type;
+          const banner = document.createElement("div");
+          banner.className = "section-banner";
+          if (q.type === "mcq") {
+            banner.innerHTML = `<span>Part 1: Multiple Choice Questions</span><span class="sub">Choose one answer</span>`;
+          } else if (q.type === "tf") {
+            banner.innerHTML = `<span>Part 2: True or False Questions</span><span class="sub">Select True or False</span>`;
+          } else {
+            banner.innerHTML = `<span>Part 3: Fill in the Blank &amp; Define the Term</span><span class="sub">Type your answer</span>`;
+          }
+          questionsContainer.appendChild(banner);
+        }
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `card-${q.id}`;
+        if (state.submitted) {
+          if (isSkipped) card.classList.add("is-unanswered");
+          else if (isCorrect) card.classList.add("is-correct");
+          else card.classList.add("is-wrong");
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        const numBadge = document.createElement("span");
+        numBadge.className = "q-num";
+        numBadge.textContent = `${q.type === "mcq" ? "MCQ" : q.type === "tf" ? "T/F" : "FILL"} · Q${idx + 1}`;
+        meta.appendChild(numBadge);
+        const chTag = document.createElement("span");
+        chTag.className = "q-ch-tag";
+        chTag.textContent = CHAPTER_MAP[q.chapter] || q.chapter;
+        meta.appendChild(chTag);
+
+        if (state.submitted) {
+          const st = document.createElement("span");
+          st.className = `q-status ${isSkipped ? "skip" : isCorrect ? "ok" : "bad"}`;
+          st.textContent = isSkipped ? "Skipped" : isCorrect ? "Correct" : "Wrong";
+          meta.appendChild(st);
+        }
+        card.appendChild(meta);
+
+        const qText = document.createElement("p");
+        qText.className = "q-text";
+        qText.innerHTML = q.q;
+        card.appendChild(qText);
+
+        if (q.type === "fib") {
+          const fibWrap = document.createElement("div");
+          fibWrap.className = "fib-wrap";
+          const field = document.createElement(q.multiline ? "textarea" : "input");
+          if (!q.multiline) field.type = "text";
+          field.className = q.multiline ? "fib-textarea" : "fib-input";
+          field.placeholder = q.multiline
+            ? "Write your answer here..."
+            : "Type your answer (separate multiple blanks with comma or space)...";
+          field.value = typeof ua === "string" ? ua : "";
+          field.disabled = state.submitted;
+          if (!state.submitted) {
+            field.addEventListener("input", () => {
+              state.answers[q.id] = field.value;
+              updateCounters();
+              renderNav();
+            });
+          }
+          fibWrap.appendChild(field);
+          if (!state.submitted) {
+            const hint = document.createElement("span");
+            hint.className = "fib-hint";
+            hint.textContent = "Auto-graded using key technical terms; model answer is shown after submit.";
+            fibWrap.appendChild(hint);
+          }
+          card.appendChild(fibWrap);
+
+          if (state.submitted) {
+            const exp = document.createElement("div");
+            exp.className = "explain-box";
+            exp.innerHTML = `<strong>الإجابة النموذجية (Model Answer):</strong> <span class="ltr-inline">${q.modelAnswer}</span><br><strong>الشرح:</strong> ${q.exp}`;
+            card.appendChild(exp);
+          }
+        } else {
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "options-list";
+
+          q.options.forEach((optText, oIdx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt-btn";
+            if (state.submitted) {
+              b.disabled = true;
+              if (oIdx === q.answer) b.classList.add("correct-choice");
+              else if (oIdx === ua && ua !== q.answer) b.classList.add("wrong-choice");
+            } else if (oIdx === ua) {
+              b.classList.add("selected");
+            }
+
+            const keyLabel = q.type === "mcq" ? LETTERS[oIdx] : (oIdx === 0 ? "T" : "F");
+            b.innerHTML = `<span class="opt-key">${keyLabel}</span><span>${optText}</span>`;
+
+            if (!state.submitted) {
+              b.addEventListener("click", () => {
+                state.answers[q.id] = oIdx;
+                updateCounters();
+                renderNav();
+                const siblings = optsWrap.querySelectorAll(".opt-btn");
+                siblings.forEach((sib, si) => sib.classList.toggle("selected", si === oIdx));
+              });
+            }
+            optsWrap.appendChild(b);
+          });
+          card.appendChild(optsWrap);
+
+          if (state.submitted) {
+            const exp = document.createElement("div");
+            exp.className = "explain-box";
+            const ansLabel = q.type === "mcq" ? `${LETTERS[q.answer]}) ${q.options[q.answer]}` : q.options[q.answer];
+            exp.innerHTML = `<strong>الإجابة الصحيحة:</strong> <span class="ltr-inline">${ansLabel}</span><br><strong>الشرح:</strong> ${q.exp}`;
+            card.appendChild(exp);
+          }
+        }
+
+        questionsContainer.appendChild(card);
+      });
+
+      if (questionsContainer.children.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.textAlign = "center";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "No questions match this filter.";
+        questionsContainer.appendChild(empty);
+      }
+    }
+
+    function renderResultsSummary() {
+      const total = state.activeQuestions.length;
+      let correct = 0, wrong = 0, skip = 0;
+      state.activeQuestions.forEach(q => {
+        if (!isAnswered(q)) skip++;
+        else if (isCorrectAnswer(q)) correct++;
+        else wrong++;
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("scorePercent").textContent = `${pct}%`;
+      document.getElementById("statFraction").textContent = `${correct}/${total}`;
+      document.getElementById("statCorrect").textContent = String(correct);
+      document.getElementById("statWrong").textContent = String(wrong);
+      document.getElementById("statSkip").textContent = String(skip);
+      document.getElementById("statTime").textContent = formatTime(state.elapsedSec);
+
+      const grade = document.getElementById("scoreGrade");
+      if (pct >= 85) {
+        grade.className = "score-grade grade-pass";
+        grade.textContent = "Excellent — Ready for the Exam!";
+      } else if (pct >= 60) {
+        grade.className = "score-grade grade-warn";
+        grade.textContent = "Good — Review Your Mistakes";
+      } else {
+        grade.className = "score-grade grade-bad";
+        grade.textContent = "Keep Practicing — Review Explanations Below";
+      }
+
+      const retakeWrongBtn = document.getElementById("btnRetakeWrong");
+      retakeWrongBtn.classList.toggle("hidden", wrong + skip === 0);
+
+      document.querySelectorAll("#resultFilters .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.resultFilter);
+      });
+    }
+
+    function renderAll() {
+      updateCounters();
+      renderNav();
+      if (state.submitted) renderResultsSummary();
+      renderQuestions();
+    }
+
+    function finalizeSubmit() {
+      confirmModal.classList.remove("open");
+      stopTimer();
+      state.submitted = true;
+      state.resultFilter = "all";
+      scoreCard.classList.remove("hidden");
+      submitBar.classList.add("hidden");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Event bindings
+    document.getElementById("btnAllChapters").addEventListener("click", () => {
+      state.selectedChapters = new Set(CHAPTERS.map(c => c.id));
+      syncBuilderUI(true);
+    });
+    document.getElementById("btnClearChapters").addEventListener("click", () => {
+      state.selectedChapters.clear();
+      syncBuilderUI(false);
+    });
+    document.getElementById("btnSetAllMax").addEventListener("click", () => {
+      state.typeEnabled = { mcq: true, tf: true, fib: true };
+      syncBuilderUI(true);
+    });
+
+    ["mcq", "tf", "fib"].forEach(type => {
+      document.getElementById(`chk-${type}`).addEventListener("change", (e) => {
+        state.typeEnabled[type] = e.target.checked;
+        if (e.target.checked && state.typeCounts[type] === 0) {
+          state.typeCounts[type] = getAvailableByType()[type];
+        }
+        syncBuilderUI(false);
+      });
+      document.getElementById(`cnt-${type}`).addEventListener("input", (e) => {
+        const val = parseInt(e.target.value, 10);
+        const max = getAvailableByType()[type];
+        state.typeCounts[type] = Number.isNaN(val) ? 0 : Math.max(0, Math.min(val, max));
+        syncBuilderUI(false);
+      });
+      document.getElementById(`dec-${type}`).addEventListener("click", () => {
+        state.typeCounts[type] = Math.max(0, state.typeCounts[type] - 1);
+        syncBuilderUI(false);
+      });
+      document.getElementById(`inc-${type}`).addEventListener("click", () => {
+        const max = getAvailableByType()[type];
+        state.typeCounts[type] = Math.min(max, state.typeCounts[type] + 1);
+        syncBuilderUI(false);
+      });
+      document.getElementById(`max-${type}`).addEventListener("click", () => {
+        state.typeEnabled[type] = true;
+        state.typeCounts[type] = getAvailableByType()[type];
+        syncBuilderUI(false);
+      });
+    });
+
+    syncBuilderUI(true);
+
+    document.getElementById("shuffleToggle").addEventListener("change", (e) => {
+      state.shuffle = e.target.checked;
+    });
+
+    document.getElementById("btnStartExam").addEventListener("click", () => startExam());
+    document.getElementById("btnBackHome").addEventListener("click", goHome);
+    document.getElementById("btnChangeMode").addEventListener("click", goHome);
+    document.getElementById("btnRetakeAll").addEventListener("click", () => startExam());
+
+    document.getElementById("btnRetakeWrong").addEventListener("click", () => {
+      const retry = state.activeQuestions.filter(q => !isCorrectAnswer(q));
+      startExam(retry);
+    });
+
+    document.getElementById("btnSubmitExam").addEventListener("click", () => {
+      const total = state.activeQuestions.length;
+      const done = state.activeQuestions.filter(q => isAnswered(q)).length;
+      if (done < total) {
+        const left = total - done;
+        confirmModalText.textContent = `You have ${left} unanswered question${left === 1 ? "" : "s"}. Do you want to submit and grade anyway?`;
+        confirmModal.classList.add("open");
+      } else {
+        finalizeSubmit();
+      }
+    });
+
+    document.getElementById("btnModalCancel").addEventListener("click", () => {
+      confirmModal.classList.remove("open");
+    });
+    document.getElementById("btnModalConfirm").addEventListener("click", finalizeSubmit);
+
+    document.getElementById("btnToggleNav").addEventListener("click", (e) => {
+      const hidden = qNavGrid.classList.toggle("hidden");
+      e.target.textContent = hidden ? "Show" : "Hide";
+    });
+
+    document.querySelectorAll("#resultFilters .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.resultFilter = btn.dataset.filter;
+        document.querySelectorAll("#resultFilters .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderQuestions();
+      });
+    });
+
+    document.getElementById("btnGenerateExtra").addEventListener("click", openExtraModal);
+    document.getElementById("btnResetExtra").addEventListener("click", resetExtraQuestions);
+    document.getElementById("btnExtraCancel").addEventListener("click", () => {
+      document.getElementById("extraModal").classList.remove("open");
+    });
+    document.getElementById("btnExtraConfirm").addEventListener("click", addExtraFromModal);
+    document.getElementById("btnExtraAllCh").addEventListener("click", () => {
+      extraChaptersSelected = new Set(["ch4", "ch5", "ch6", "ch7"]);
+      syncExtraModalUI();
+    });
+    document.getElementById("btnExtraClearCh").addEventListener("click", () => {
+      extraChaptersSelected.clear();
+      syncExtraModalUI();
+    });
+    document.getElementById("btnExtraPreset5").addEventListener("click", () => {
+      ["mcq", "tf", "fib"].forEach(t => { document.getElementById(`add-${t}`).value = "5"; });
+      syncExtraModalUI();
+    });
+    document.getElementById("btnExtraPreset20").addEventListener("click", () => {
+      ["mcq", "tf", "fib"].forEach(t => { document.getElementById(`add-${t}`).value = "20"; });
+      syncExtraModalUI();
+    });
+    document.getElementById("btnExtraPreset50").addEventListener("click", () => {
+      ["mcq", "tf", "fib"].forEach(t => { document.getElementById(`add-${t}`).value = "50"; });
+      syncExtraModalUI();
+    });
+    document.getElementById("btnExtraPresetAll").addEventListener("click", () => {
+      const rem = getRemainingExtraByType();
+      ["mcq", "tf", "fib"].forEach(t => { document.getElementById(`add-${t}`).value = String(rem[t]); });
+      syncExtraModalUI();
+    });
+
+    updateExtraInfo();
+    syncBuilderUI(true);
+  </script>
+
+</body>
+</html>
